@@ -1,0 +1,27 @@
+# ONE-TIME USE — delete this file after the .ulf is in UNITY_LICENSE.
+# Flow: run manually → download Unity_v6000.6.4f1.alf artifact →
+#       upload at https://license.unity3d.com/manual → download .ulf →
+#       replace the UNITY_LICENSE secret with its contents.
+#
+# The .alf is generated ON the GitHub runner, so the .ulf you get back is
+# bound to the runner fleet, not to your PC (the local-PC .ulf fails with
+# "Machine bindings don't match").
+name: Acquire activation file
+on:
+  workflow_dispatch: {}
+
+jobs:
+  activation:
+    name: Request manual activation file
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request manual activation file
+        id: getManualLicenseFile
+        uses: game-ci/unity-request-activation-file@v2
+        with:
+          unityVersion: 6000.6.4f1
+      - name: Expose as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Manual Activation File
+          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
