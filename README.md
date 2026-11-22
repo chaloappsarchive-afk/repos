@@ -58,9 +58,12 @@ companion system in this port uses neutral, original characters instead
 
 1. Clone this repository.
 2. Open in **Unity 6000.6.4f1** (or a compatible 6.x).
-3. Install **URP** (Package Manager → Universal RP) if not present.
-4. Create a URP pipeline asset (Assets → Lighting/Universal RP → Pipeline Asset → Create)
-   and set `Project Settings → Graphics → Default Render Pipeline`.
+3. Package Manager will resolve **URP 17.6.0** automatically (pinned in `Packages/manifest.json`).
+4. Menu: **Tools → Chicken Gun → Setup URP Pipeline Asset** — creates the
+   UniversalRendererData / URP-PipelineAsset under `Assets/Rendering` and assigns them
+   to Graphics and every Quality level.
+   (Fallback: **Assets → Create → Rendering → URP Asset (with Universal Renderer)**,
+   then set **Project Settings → Graphics** and **Quality** Render Pipeline Assets.)
 5. Add maps to Build Settings (MainMenu + each map).
 6. Set `Project Settings → Player → Other Settings → Scripting Backend → Mono`
    (Mono is faster for CI — no IL2CPP toolchain).
@@ -75,11 +78,14 @@ companion system in this port uses neutral, original characters instead
 - **Fast** — Mono backend, no IL2CPP toolchain.
 - **Via Unity Builder** — [`game-ci/unity-builder`](https://github.com/game-ci/unity-builder).
 - **Version auto** — reads `ProjectSettings/ProjectVersion.txt`.
+- **Preflight** — fails fast (before pulling the ~3 GB editor image) if `UNITY_LICENSE` is unset.
+- **Artifact** — on success, the Windows build is uploaded as a workflow artifact.
 
 To enable the build in your repository:
 
-- Add secret `UNITY_LICENSE` — contents of a Unity license file (see
-  [GameCI activation docs](https://game.ci/docs/github/activate)).
+- Add secret `UNITY_LICENSE` — contents of a `.ulf` file (Windows build;
+  get via Manual Activation as described in the GameCI getting-started docs, or
+  from an existing Unity Personal activation).
 - Optionally `UNITY_EMAIL` and `UNITY_PASSWORD` for reactivation.
 
 ## What needs a human

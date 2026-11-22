@@ -11,11 +11,12 @@ public class NetworkManager : MonoBehaviour
 
 	private IEnumerator Start()
 	{
-		WWW www = new WWW(configsUrl);
-		yield return www;
-		if (string.IsNullOrEmpty(www.error) && ConfigsLoaded != null)
+		using (UnityEngine.Networking.UnityWebRequest request = UnityEngine.Networking.UnityWebRequest.Get(configsUrl))
+		yield return request.SendWebRequest();
+		
+		if (request.result == UnityEngine.Networking.UnityWebRequest.Result.Success && ConfigsLoaded != null)
 		{
-			ConfigsLoaded(www.text);
+			ConfigsLoaded(request.downloadHandler.text);
 		}
 	}
 }

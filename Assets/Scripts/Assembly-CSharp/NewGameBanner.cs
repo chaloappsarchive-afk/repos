@@ -92,9 +92,10 @@ public class NewGameBanner : MonoBehaviour
 
 	private IEnumerator LoadPreviewImg(string imgUrl)
 	{
-		WWW www = new WWW(imgUrl);
-		yield return www;
-		Sprite sprite = Sprite.Create(www.texture, new Rect(0f, 0f, www.texture.width, www.texture.height), new Vector2(0f, 0f), 100f);
+		using (UnityEngine.Networking.UnityWebRequest request = UnityEngine.Networking.UnityWebRequestTexture.GetTexture(imgUrl))
+		yield return request.SendWebRequest();
+		
+		Sprite sprite = Sprite.Create(UnityEngine.Networking.DownloadHandlerTexture.GetContent(request), new Rect(0f, 0f, UnityEngine.Networking.DownloadHandlerTexture.GetContent(request).width, UnityEngine.Networking.DownloadHandlerTexture.GetContent(request).height), new Vector2(0f, 0f), 100f);
 		previewImage.type = Image.Type.Simple;
 		previewImage.sprite = sprite;
 	}
