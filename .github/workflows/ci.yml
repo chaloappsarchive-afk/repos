@@ -3,11 +3,12 @@ name: PC build (fast, mono)
 # Fast CI check for Windows PC builds.
 # Uses the Mono backend (fast, no IL2CPP toolchain) — configure in
 # Project Settings > Player > Other Settings > Scripting Backend = Mono.
+# Manual trigger: no Unity license is provisioned for GitHub-hosted runners.
+# To enable automatic CI, provide a license (see README -> CI) and restore
+#   push: { branches: [ main ] }
+# or press "Run workflow" in the Actions tab.
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   pc-build:

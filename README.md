@@ -73,7 +73,12 @@ companion system in this port uses neutral, original characters instead
 
 ## CI — Windows PC build (fast, mono)
 
-`.github/workflows/ci.yml` builds the project for **Windows PC** on every push/PR:
+`.github/workflows/ci.yml` builds the project for **Windows PC**. It is currently **manual-only**
+(`workflow_dispatch`) because no Unity license is provisioned for GitHub-hosted runners —
+the previous .ulf was machine-bound to the contributor's PC (`Machine bindings don't match`).
+To re-enable automatic runs on push, restore the `push`/`pull_request` triggers after providing a license.
+
+Local build is the recommended path right now:
 
 - **Fast** — Mono backend, no IL2CPP toolchain.
 - **Via Unity Builder** — [`game-ci/unity-builder`](https://github.com/game-ci/unity-builder).
