@@ -67,7 +67,7 @@ namespace ChickenGun.EditorTools
         [MenuItem("Tools/Chicken Gun/Upgrade built-in materials to URP (optional)")]
         public static void UpgradeMaterials()
         {
-            // Built-in URP upgrader entry point (valid in URP 17).
+            // Built-in URP upgrader entry point (valid in URP 14 / Unity 2022).
             bool ok = EditorApplication.ExecuteMenuItem("Edit/Render Pipeline/Universal Render Pipeline/Upgrade Project Materials to URP Materials");
             if (!ok)
                 Debug.LogWarning("[URPSetup] Upgrade menu item not found — use the Render Pipeline Converter window: Window > Rendering > Render Pipeline Converter.");

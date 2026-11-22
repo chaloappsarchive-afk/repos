@@ -1,5 +1,5 @@
 # ONE-TIME USE — delete this file after the .ulf is in UNITY_LICENSE.
-# Flow: run manually → download Unity_v6000.6.4f1.alf artifact →
+# Flow: run manually → download Unity_v2022.3.62f3.alf artifact →
 #       upload at https://license.unity3d.com/manual → download .ulf →
 #       replace the UNITY_LICENSE secret with its contents.
 #
@@ -19,7 +19,7 @@ jobs:
         id: getManualLicenseFile
         uses: game-ci/unity-request-activation-file@v2
         with:
-          unityVersion: 6000.6.4f1
+          unityVersion: 2022.3.62f3
       - name: Expose as artifact
         uses: actions/upload-artifact@v4
         with:

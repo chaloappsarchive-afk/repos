@@ -26,9 +26,9 @@
     "com.unity.modules.unitywebrequestwww": "1.0.0",
     "com.unity.modules.vehicles": "1.0.0",
     "com.unity.modules.video": "1.0.0",
-    "com.unity.render-pipelines.core": "17.6.0",
-    "com.unity.render-pipelines.universal": "17.6.0",
-    "com.unity.ugui": "2.0.0",
+    "com.unity.render-pipelines.core": "14.0.11",
+    "com.unity.render-pipelines.universal": "14.0.11",
+    "com.unity.ugui": "1.0.0",
     "com.unity.modules.wind": "1.0.0"
   }
 }

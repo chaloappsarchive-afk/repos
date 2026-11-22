@@ -1,6 +1,6 @@
 # Chicken Gun — URP 3D port
 
-**Unity 6000.6.4f1 · URP · Windows PC · Mono backend**
+**Unity 2022.3 LTS · URP · Windows PC · Mono backend**
 
 A 1:1 port of the **Chicken Gun 1.2.6** concept — a chicken first-person shooter on maps —
 rebuilt around the open-source source of the original game, with an added **neutral**
@@ -15,8 +15,8 @@ This project is a derivative of:
   MIT License.
 
 The original Unity project source is vendored in this repository, with only minimal local changes:
-- `ProjectVersion.txt` → Unity `6000.6.4f1`; Linear color space for URP; upstream Unity Cloud linkage cleared.
-- `Packages/manifest.json` → URP core/universal pinned at `17.6.0` (core packages fixed to the editor version), `ugui` bumped to Unity 6's `2.0.0`, unused legacy multiplayer-hlapi removed (the original game actually uses Photon, vendored in `Assets/Plugins`).
+- `ProjectVersion.txt` → Unity `2022.3 LTS`; Linear color space for URP; upstream Unity Cloud linkage cleared.
+- `Packages/manifest.json` → URP core/universal pinned at `14.0.11`, `ugui` at `1.0.0`, unused legacy multiplayer-hlapi removed (the original game actually uses Photon, vendored in `Assets/Plugins`).
 - New code added under `Assets/Core/` (neutral companions).
 
 `ORIGINAL-README.md` is the upstream read-me; all original files retain their original license and attribution (MIT).
@@ -30,7 +30,7 @@ companion system in this port uses neutral, original characters instead
 
 - ✅ **Original Chicken Gun 1.2.6 source vendored** (scenes, scripts, prefabs, assets) — same GUIDs,
   so the registered scenes in `EditorBuildSettings.asset` resolve unchanged.
-- ✅ **Project version bumped** to `6000.6.4f1` (`ProjectSettings/ProjectVersion.txt`).
+- ✅ **Project version bumped** to `2022.3 LTS` (`ProjectSettings/ProjectVersion.txt`).
 - ✅ **Neutral companion system** (`Assets/Core/`) — new code added for this port:
   - `MapCatalog` — map list (not procedural generation): MainMenu, ChaloHouse, Dungeons,
     Dust2, House, Lava, RaceTrack1, SmallTown, Proto07.
@@ -47,7 +47,7 @@ companion system in this port uses neutral, original characters instead
 ## What is NOT included / needs an editor pass
 
 - **URP conversion of original assets** — original materials, scenes and shaders were
-  authored for the built-in pipeline (2026 Unity 2019.4). On first open in Unity 6000.6.4f1,
+  authored for the built-in pipeline (2026 Unity 2019.4). On first open in Unity 2022.3 LTS,
   install URP and re-point materials/scenes. The project compiles (CI verifies this),
   but visuals/scenes are **not verified here** — no editor runs in this environment.
 - **Companion anchors in scenes** — place `CompanionSpawnPoint` anchors in each map scene
@@ -57,8 +57,8 @@ companion system in this port uses neutral, original characters instead
 ## How to open and run
 
 1. Clone this repository.
-2. Open in **Unity 6000.6.4f1** (or a compatible 6.x).
-3. Package Manager will resolve **URP 17.6.0** automatically (pinned in `Packages/manifest.json`).
+2. Open in **Unity 2022.3 LTS** (any 2022.3.x patch).
+3. Package Manager will resolve **URP 14.0.11** automatically (pinned in `Packages/manifest.json`).
 4. Menu: **Tools → Chicken Gun → Setup URP Pipeline Asset** — creates the
    UniversalRendererData / URP-PipelineAsset under `Assets/Rendering` and assigns them
    to Graphics and every Quality level.
@@ -96,7 +96,7 @@ To enable the build in your repository:
 ## What needs a human
 
 The CI build is a **check**, not a visual verification. No Unity editor runs here —
-scripts are written against Unity 6 APIs but have not been compiled in this environment.
+scripts are written against Unity 2022 APIs but have not been compiled in this environment.
 The Unity editor pass above (URP conversion, scenes, anchors) is the remaining work.
 
 ## License
