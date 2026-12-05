@@ -1,0 +1,226 @@
+{
+ "textures": {
+  "f3908e7c64d28254c87080165a13115b": [
+   "textures/Road.png.qoi",
+   512,
+   512
+  ],
+  "f5661ada10dae5443a0b89f85c9ee17e": [
+   "textures/Building03b.png.qoi",
+   512,
+   512
+  ],
+  "ad86811f0ba1a5944a69ba76c25b2e90": [
+   "textures/SimpleSky.png.qoi",
+   256,
+   128
+  ],
+  "5fd048f54cf49684aa76f69d9b9f578e": [
+   "textures/SimpleTown.png.qoi",
+   512,
+   512
+  ],
+  "9cc6e7dd65a185548b9f1df31cfa6ecd": [
+   "textures/Props.png.qoi",
+   256,
+   256
+  ],
+  "937aebbd20dbc0a469a8458c0181edee": [
+   "textures/sand.png.qoi",
+   512,
+   512
+  ],
+  "dd2e97aea86d33748b7e4e41a10db5b4": [
+   "textures/rudy_SC_1.png.qoi",
+   512,
+   512
+  ],
+  "4947838e1d0f70244a9dd0e631e676db": [
+   "textures/bruce_col.png.qoi",
+   512,
+   512
+  ],
+  "9af902f1e0429a24a9b7caaa7bbf812b": [
+   "textures/_auto_19.png.qoi",
+   256,
+   256
+  ],
+  "1a5e92bcf73641748a640b4cbcdb5287": [
+   "textures/kabluk.png.qoi",
+   256,
+   256
+  ],
+  "5689cc8292bdae547a6ee77bc56dc055": [
+   "textures/krossovok.001.png.qoi",
+   256,
+   256
+  ],
+  "a819ef5fabcc2af4dab64fb94b918ecf": [
+   "textures/militia_weapons_texture.png.qoi",
+   1024,
+   1024
+  ],
+  "8fa1ce263ecfb1842a5b44bb6cfedc37": [
+   "textures/TS_weapons_texture.png.qoi",
+   1024,
+   1024
+  ],
+  "20a1f1d143e09cb4cba008a50e12767f": [
+   "textures/3_s.png.qoi",
+   512,
+   512
+  ],
+  "3af556e7ba21bdf41be200da7784aa59": [
+   "textures/ORC_StandardUnits.png.qoi",
+   512,
+   512
+  ],
+  "8982b8d61e0a108468d5f6a557551def": [
+   "textures/PIRATE_BOSS_WEAPON.png.qoi",
+   256,
+   256
+  ],
+  "0780606d1e9cfe54c8cbb1aaa356696b": [
+   "textures/scp_mw_d_01.png.qoi",
+   512,
+   512
+  ],
+  "fee66681d97a79e45a43bc47166037b8": [
+   "textures/scp_we2_01_d.png.qoi",
+   1024,
+   1024
+  ],
+  "3049cf2403c5fb84b8552130daaa88ee": [
+   "textures/chicken_egg.png.qoi",
+   256,
+   256
+  ],
+  "16e6b7e6aa5b54b4fa90b1d7c12b2445": [
+   "textures/Tex_Explosive_FragGrenade_ColorB.png.qoi",
+   256,
+   256
+  ],
+  "e13bf75c872113f4d9e654f7b4f562c4": [
+   "textures/TS_equipment_texture.png.qoi",
+   512,
+   512
+  ],
+  "ui:SimpleSky": [
+   "textures/SimpleSky.qoi",
+   256,
+   128
+  ],
+  "ui:RedDamage 1": [
+   "textures/RedDamage_1.qoi",
+   512,
+   307
+  ],
+  "ui:ShootIcon2": [
+   "textures/ShootIcon2.qoi",
+   256,
+   256
+  ],
+  "ui:circle-2thin": [
+   "textures/circle-2thin.qoi",
+   256,
+   256
+  ],
+  "ui:scope_PNG13047": [
+   "textures/scope_PNG13047.qoi",
+   1024,
+   512
+  ]
+ },
+ "sounds": {
+  "8f5abeea3ca0cc84ea77d50f06f7dec2": "sounds/shootSound_8f5abeea.ogg",
+  "28f37f85ee120a54bb4dc2d11cc24e49": "sounds/reloadSound_28f37f85.ogg",
+  "6d85c9415fd93b747bfb93d18917243f": "sounds/dryFireClip_6d85c941.ogg",
+  "d59ff80d742dc51449d83459618a2d0a": "sounds/shootSound_d59ff80d.ogg",
+  "dae4b4c364eb0104eb89133a60780705": "sounds/shootSound_dae4b4c3.ogg",
+  "a74deb9d7c122a64f9b4ba7284874b9c": "sounds/reloadSound_a74deb9d.ogg",
+  "c4fb0f3cb2918f84c94266e7f7dd82fb": "sounds/shootSound_c4fb0f3c.ogg",
+  "82480e3560f30c44390e82b4ab53a77c": "sounds/reloadSound_82480e35.ogg",
+  "fdd548ed4dfb47340b9a4297b05db295": "sounds/shootSound_fdd548ed.ogg",
+  "e768f5b608ae76f48a31f54642e60591": "sounds/reloadSound_e768f5b6.ogg",
+  "466f6958ef1bae4439b3440140f44a77": "sounds/shootSound_466f6958.ogg",
+  "0b44195913a5cc741954454a17a5f411": "sounds/reloadSound_0b441959.ogg",
+  "b951351d9cb34434d9e610507cded267": "sounds/shootSound_b951351d.ogg",
+  "96f2df866a4317c49b7a41453573e05b": "sounds/shootSound_96f2df86.ogg",
+  "9b263a6fc633fa341ad0683e5c6d55dc": "sounds/shootSound_9b263a6f.ogg",
+  "bc1817023a78e4540b7a2d20682fc4c2": "sounds/shootSound_bc181702.ogg",
+  "gen:ChickenSong": "sounds/ChickenSong.ogg",
+  "gen:Jump": "sounds/Jump.wav",
+  "gen:Footstep1": "sounds/Footstep1.ogg",
+  "gen:bomb_explosion2": "sounds/bomb_explosion2.ogg",
+  "gen:MolotovExplosionQ": "sounds/MolotovExplosionQ.ogg",
+  "gen:hit02": "sounds/hit02.ogg",
+  "gen:hit04": "sounds/hit04.ogg",
+  "gen:hit07": "sounds/hit07.ogg",
+  "gen:hit08": "sounds/hit08.ogg",
+  "gen:scream7": "sounds/scream7.ogg",
+  "gen:scream8": "sounds/scream8.ogg",
+  "gen:scream9": "sounds/scream9.ogg",
+  "gen:scream10": "sounds/scream10.ogg",
+  "gen:ricochet01": "sounds/ricochet01.ogg",
+  "gen:grenadeBeep": "sounds/grenadeBeep.ogg",
+  "gen:dirt": "sounds/dirt.ogg",
+  "gen:AmmoSound": "sounds/AmmoSound.ogg"
+ },
+ "extras": {
+  "egg_grenade": {
+   "mesh": "models/parts/egg_grenade.cgm",
+   "tex": "textures/chicken_egg.png.qoi",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "go": "Egg (1)"
+  },
+  "egg_bullet": {
+   "mesh": "models/parts/egg_bullet.cgm",
+   "tex": "textures/Tex_Explosive_FragGrenade_ColorB.png.qoi",
+   "color": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "go": "Explosive_FragGrenade_ColorB_Explosive_FragGrenade_Explosive_FragGrenade_ColorB"
+  },
+  "missile": {
+   "mesh": "models/parts/missile.cgm",
+   "tex": "textures/militia_weapons_texture.png.qoi",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "go": "weapon_rocket"
+  },
+  "grenade_bonus": {
+   "mesh": "models/parts/grenade_bonus.cgm",
+   "tex": "textures/chicken_egg.png.qoi",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "go": "Egg (1)"
+  },
+  "heart_bonus": {
+   "mesh": "models/parts/heart_bonus.cgm",
+   "tex": "textures/TS_equipment_texture.png.qoi",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "go": "item_medikit"
+  }
+ }
+}

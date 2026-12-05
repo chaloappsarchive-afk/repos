@@ -1,0 +1,2244 @@
+{
+ "rig": [
+  {
+   "go": "Beak (1)",
+   "path": "/RudyContainer/TopBody/RudyHeadContainer/RudyHead/Beaks/Beak (1)",
+   "mesh": "models/parts/Beak_1__30621.cgm",
+   "tex": "textures/rudy_SC_1.png.qoi",
+   "color": [
+    0.934,
+    0.91,
+    0.815,
+    1.0
+   ],
+   "w": [
+    0.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.7,
+    0.0,
+    -106.77513,
+    -1.24541,
+    -13.40073,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "rudy_SC_body.005",
+   "path": "/RudyContainer/TopBody/RudyHeadContainer/RudyHead/Beaks/Beak (1)/rudy_SC_body.005",
+   "mesh": "models/parts/rudy_SC_body.005_15440.cgm",
+   "tex": "textures/rudy_SC_1.png.qoi",
+   "color": [
+    0.934,
+    0.91,
+    0.815,
+    1.0
+   ],
+   "w": [
+    0.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.7,
+    0.0,
+    -106.77513,
+    -1.24541,
+    -13.40073,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "rudy_SC_eye_left (1)",
+   "path": "/RudyContainer/TopBody/RudyHeadContainer/RudyHead/Eyes/Eyes1/rudy_SC_eye_left (1)",
+   "mesh": "models/parts/rudy_SC_eye_left_1__56397.cgm",
+   "tex": "textures/rudy_SC_1.png.qoi",
+   "color": [
+    0.934,
+    0.91,
+    0.815,
+    1.0
+   ],
+   "w": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -106.92977,
+    -0.6744,
+    -13.71851,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "rudy_SC_eye_right",
+   "path": "/RudyContainer/TopBody/RudyHeadContainer/RudyHead/Eyes/Eyes1/rudy_SC_eye_right",
+   "mesh": "models/parts/rudy_SC_eye_right_41962.cgm",
+   "tex": "textures/rudy_SC_1.png.qoi",
+   "color": [
+    0.934,
+    0.91,
+    0.815,
+    1.0
+   ],
+   "w": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -106.62177,
+    -0.6744,
+    -13.71851,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "rudy_H1",
+   "path": "/RudyContainer/TopBody/RudyHeadContainer/RudyHead/Hats/rudy_H1",
+   "mesh": "models/parts/rudy_H1_77471.cgm",
+   "tex": "textures/rudy_SC_1.png.qoi",
+   "color": [
+    0.934,
+    0.91,
+    0.815,
+    1.0
+   ],
+   "w": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    1.0,
+    0.0,
+    -106.77513,
+    -1.44741,
+    -13.21773,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "rudy_SC_Tail",
+   "path": "/RudyContainer/TopBody/RudyHeadContainer/RudyHead/Tail/rudy_SC_Tail",
+   "mesh": "models/parts/rudy_SC_Tail_82524.cgm",
+   "tex": "textures/rudy_SC_1.png.qoi",
+   "color": [
+    0.934,
+    0.91,
+    0.815,
+    1.0
+   ],
+   "w": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.94133,
+    0.33748,
+    0.0,
+    0.0,
+    -0.33748,
+    0.94133,
+    0.0,
+    -106.77522,
+    -1.26588,
+    -12.46224,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "HeadSkin",
+   "path": "/RudyContainer/TopBody/RudyHeadContainer/RudyHead/HeadSkin",
+   "mesh": "models/parts/HeadSkin_8432.cgm",
+   "tex": "textures/rudy_SC_1.png.qoi",
+   "color": [
+    0.934,
+    0.91,
+    0.815,
+    1.0
+   ],
+   "w": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    1.0,
+    0.0,
+    -106.77513,
+    -1.44741,
+    -13.21773,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/RightFoot/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_55364.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.64021,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.5676,
+    0.29605,
+    0.0,
+    -0.0,
+    -0.29605,
+    0.5676,
+    0.0,
+    -106.61405,
+    -1.76535,
+    -12.83975,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/RightFoot/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_5720.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.43141,
+    0.22107,
+    -0.42384,
+    0.0,
+    0.0,
+    0.5676,
+    0.29605,
+    0.0,
+    0.40013,
+    -0.23835,
+    0.45698,
+    0.0,
+    -106.55503,
+    -1.78327,
+    -12.80541,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/RightFoot/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_15907.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.46422,
+    -0.20123,
+    0.38581,
+    0.0,
+    0.0,
+    0.5676,
+    0.29605,
+    0.0,
+    -0.37397,
+    -0.24979,
+    0.47891,
+    0.0,
+    -106.67008,
+    -1.77807,
+    -12.81538,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/RightFoot/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_89652.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.63824,
+    0.04161,
+    0.00178,
+    0.0,
+    0.02129,
+    -0.24618,
+    0.47142,
+    0.0,
+    0.03764,
+    -0.56645,
+    -0.29687,
+    0.0,
+    -106.61078,
+    -1.72499,
+    -12.78216,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/LeftFoot/Shoes/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_75640.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.64032,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.71219,
+    -0.3085,
+    0.0,
+    -0.0,
+    0.3085,
+    0.71219,
+    0.0,
+    -106.93004,
+    -1.78469,
+    -13.58768,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/LeftFoot/Shoes/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_80162.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.43148,
+    -0.23037,
+    -0.53182,
+    0.0,
+    0.0,
+    0.71219,
+    -0.3085,
+    0.0,
+    0.40019,
+    0.24838,
+    0.57339,
+    0.0,
+    -106.87101,
+    -1.76602,
+    -13.54459,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/LeftFoot/Shoes/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_40517.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.4643,
+    0.2097,
+    0.48409,
+    0.0,
+    0.0,
+    0.71219,
+    -0.3085,
+    0.0,
+    -0.37403,
+    0.2603,
+    0.60091,
+    0.0,
+    -106.98608,
+    -1.77144,
+    -13.5571,
+    1.0
+   ],
+   "active": true
+  },
+  {
+   "go": "male_foot_left_bruce",
+   "path": "/RudyContainer/Legs/LeftFoot/Shoes/Foot 1/male_foot_left_bruce",
+   "mesh": "models/parts/male_foot_left_bruce_3009.cgm",
+   "tex": "textures/bruce_col.png.qoi",
+   "color": [
+    1.0,
+    0.835,
+    0.58,
+    1.0
+   ],
+   "w": [
+    0.63834,
+    0.03345,
+    -0.03783,
+    0.0,
+    0.02129,
+    0.256,
+    0.59179,
+    0.0,
+    0.03764,
+    -0.71209,
+    0.30679,
+    0.0,
+    -106.92677,
+    -1.69963,
+    -13.58172,
+    1.0
+   ],
+   "active": true
+  }
+ ],
+ "rig_root_w": [
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  0.0,
+  -106.77513,
+  -1.9294138,
+  -13.217735,
+  1.0
+ ],
+ "hands": [],
+ "bounds_min": [
+  -107.34,
+  -2.128,
+  -13.791
+ ],
+ "bounds_max": [
+  -106.211,
+  0.007,
+  -12.114
+ ],
+ "weapons": [
+  {
+   "node": "G35",
+   "id": "g35",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_78285.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_g36",
+     "mesh": "models/parts/w_weapon_g36_74619.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_89197.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 50,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_8f5abeea.ogg",
+    "reloadSound": "sounds/reloadSound_28f37f85.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.7868,
+     -0.3078,
+     1.1898
+    ],
+    "damage": 14.0,
+    "accuracy": 54.0,
+    "dps": 53.0
+   },
+   "root_w": [
+    0.9884474137392075,
+    8.611035945722579e-09,
+    0.1515635559418747,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.1515635559418747,
+    -1.001474706787514e-09,
+    0.9884474137392075,
+    0.0,
+    -106.14765986403374,
+    -1.2544145568446698,
+    -13.659267529803362,
+    1.0
+   ]
+  },
+  {
+   "node": "AK47",
+   "id": "ak47",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_47532.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_ak47 (1)",
+     "mesh": "models/parts/w_weapon_ak47_1__77731.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_8486.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 50,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_d59ff80d.ogg",
+    "reloadSound": "sounds/reloadSound_28f37f85.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.3097,
+     0.1351,
+     -0.1727
+    ],
+    "damage": 16.0,
+    "accuracy": 30.0,
+    "dps": 62.0
+   },
+   "root_w": [
+    0.9884475125839588,
+    8.61103680682626e-09,
+    0.15156357109823182,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.15156357109823182,
+    -1.0014748069349947e-09,
+    0.9884475125839588,
+    0.0,
+    -106.14765986403374,
+    -1.2544145568446698,
+    -13.659267529803362,
+    1.0
+   ]
+  },
+  {
+   "node": "Sniper_SSG3000",
+   "id": "sniper_ssg3000",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_65409.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_ssg3000",
+     "mesh": "models/parts/w_weapon_ssg3000_98953.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_sniper_rifle",
+     "mesh": "models/parts/w_weapon_sniper_rifle_63324.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_67721.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 99999,
+    "shootDuration": 0.12,
+    "isLoopShooting": 0,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_dae4b4c3.ogg",
+    "reloadSound": "sounds/reloadSound_a74deb9d.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     1.4241,
+     -0.9327,
+     0.3619
+    ],
+    "damage": 90.0,
+    "accuracy": 90.0,
+    "dps": 90.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345006073958e-09,
+    0.0726734125468448,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603226773347,
+    -1.2544145567942362,
+    -13.818842401971992,
+    1.0
+   ]
+  },
+  {
+   "node": "3S_Shotgun",
+   "id": "3s_shotgun",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_51580.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_spas",
+     "mesh": "models/parts/w_weapon_spas_58357.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "3_s",
+     "mesh": "models/parts/w_3_s_60050.cgm",
+     "tex": "textures/3_s.png.qoi",
+     "color": [
+      0.5,
+      0.5,
+      0.5,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_8009.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 99999,
+    "shootDuration": 0.12,
+    "isLoopShooting": 0,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_c4fb0f3c.ogg",
+    "reloadSound": "sounds/reloadSound_82480e35.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.895,
+     -0.3923,
+     1.4161
+    ],
+    "damage": 18.0,
+    "accuracy": 25.0,
+    "dps": 74.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345006073958e-09,
+    0.0726734125468448,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.15231111214396,
+    -1.2544145568648442,
+    -13.595434704561805,
+    1.0
+   ]
+  },
+  {
+   "node": "DesertEagle",
+   "id": "deserteagle",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_27746.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_deserteagle",
+     "mesh": "models/parts/w_weapon_deserteagle_21454.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_45170.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 18,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_fdd548ed.ogg",
+    "reloadSound": "sounds/reloadSound_e768f5b6.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.6425,
+     -0.3328,
+     1.0442
+    ],
+    "damage": 25.0,
+    "accuracy": 45.0,
+    "dps": 75.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345006073958e-09,
+    0.0726734125468448,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603226773347,
+    -1.2544145567942362,
+    -13.818842401971992,
+    1.0
+   ]
+  },
+  {
+   "node": "RocketLauncher",
+   "id": "rocketlauncher",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_57513.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_rocket_launcher",
+     "mesh": "models/parts/w_weapon_rocket_launcher_22436.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_rocket",
+     "mesh": "models/parts/w_weapon_rocket_31253.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_41386.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 2,
+    "shootDuration": 0.12,
+    "isLoopShooting": 0,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_466f6958.ogg",
+    "reloadSound": "sounds/reloadSound_0b441959.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.8758,
+     -0.1353,
+     1.0109
+    ],
+    "damage": 100.0,
+    "accuracy": 60.0,
+    "dps": 140.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345006073958e-09,
+    0.0726734125468448,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603226562827,
+    -1.497414556794236,
+    -13.818842401895395,
+    1.0
+   ]
+  },
+  {
+   "node": "Knife",
+   "id": "knife",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_26200.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_knife",
+     "mesh": "models/parts/w_weapon_knife_60560.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_3225.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "damage": 75.0,
+    "accuracy": 98.0,
+    "dps": 75.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345006073958e-09,
+    0.0726734125468448,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603226773347,
+    -1.2544145567942362,
+    -13.818842401971992,
+    1.0
+   ]
+  },
+  {
+   "node": "Bow1",
+   "id": "bow1",
+   "parts": [
+    {
+     "go": "RightRudyHandMesh",
+     "mesh": "models/parts/w_RightRudyHandMesh_86121.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "ORC_Units_Bow (1)",
+     "mesh": "models/parts/w_ORC_Units_Bow_1__65256.cgm",
+     "tex": "textures/ORC_StandardUnits.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "BowLine (1)",
+     "mesh": "models/parts/w_BowLine_1__25417.cgm",
+     "tex": null,
+     "color": [
+      0.027,
+      0.027,
+      0.027,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "BowLine",
+     "mesh": "models/parts/w_BowLine_72614.cgm",
+     "tex": null,
+     "color": [
+      0.027,
+      0.027,
+      0.027,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Orc_Arrow",
+     "mesh": "models/parts/w_Orc_Arrow_15157.cgm",
+     "tex": "textures/ORC_StandardUnits.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "LeftRudyHandMesh",
+     "mesh": "models/parts/w_LeftRudyHandMesh_478.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "damage": 51.0,
+    "accuracy": 30.0,
+    "dps": 76.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345006073958e-09,
+    0.0726734125468448,
+    0.0,
+    -8.66334500650124e-09,
+    1.0,
+    -3.152141183178781e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603226773347,
+    -1.2544145567942362,
+    -13.818842401971992,
+    1.0
+   ]
+  },
+  {
+   "node": "Crossbow",
+   "id": "crossbow",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_93424.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_crossbow",
+     "mesh": "models/parts/w_weapon_crossbow_40984.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Orc_Arrow",
+     "mesh": "models/parts/w_Orc_Arrow_43535.cgm",
+     "tex": "textures/ORC_StandardUnits.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_47523.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 50,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_8f5abeea.ogg",
+    "reloadSound": "sounds/reloadSound_28f37f85.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.554,
+     -0.2415,
+     0.9468
+    ],
+    "damage": 34.0,
+    "accuracy": 30.0,
+    "dps": 79.0
+   },
+   "root_w": [
+    0.9884474554022761,
+    8.611035417612508e-09,
+    0.15156354813321737,
+    0.0,
+    -8.663344119716384e-09,
+    1.0,
+    -3.152140520099144e-10,
+    0.0,
+    -0.15156354813321737,
+    -1.001474557143306e-09,
+    0.9884474554022761,
+    0.0,
+    -106.14766006148768,
+    -1.254414556844671,
+    -13.659266050240742,
+    1.0
+   ]
+  },
+  {
+   "node": "Cop_Shotgun",
+   "id": "cop_shotgun",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_38931.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_spas",
+     "mesh": "models/parts/w_weapon_spas_19982.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_shotgun (1)",
+     "mesh": "models/parts/w_weapon_shotgun_1__23267.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_28204.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 99999,
+    "shootDuration": 0.12,
+    "isLoopShooting": 0,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_c4fb0f3c.ogg",
+    "reloadSound": "sounds/reloadSound_82480e35.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.8706,
+     -0.329,
+     1.3695
+    ],
+    "damage": 19.0,
+    "accuracy": 25.0,
+    "dps": 80.0
+   },
+   "root_w": [
+    0.9973561925764552,
+    8.663347590065663e-09,
+    0.07267341932356752,
+    0.0,
+    -8.663344113980102e-09,
+    1.0,
+    -3.1521414265815366e-10,
+    0.0,
+    -0.07267341932356752,
+    -3.152139733676718e-10,
+    0.9973561925764552,
+    0.0,
+    -106.1523111126291,
+    -1.198414556864844,
+    -13.595434704579457,
+    1.0
+   ]
+  },
+  {
+   "node": "PirateMinigun",
+   "id": "pirateminigun",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_72603.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "PIRATE_BOSS_WEAPON_BODY",
+     "mesh": "models/parts/w_PIRATE_BOSS_WEAPON_BODY_17506.cgm",
+     "tex": "textures/PIRATE_BOSS_WEAPON.png.qoi",
+     "color": [
+      0.588,
+      0.588,
+      0.588,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "PIRATE_BOSS_WEAPON_BARRELS",
+     "mesh": "models/parts/w_PIRATE_BOSS_WEAPON_BARRELS_11587.cgm",
+     "tex": "textures/PIRATE_BOSS_WEAPON.png.qoi",
+     "color": [
+      0.588,
+      0.588,
+      0.588,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_79047.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 60,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_b951351d.ogg",
+    "reloadSound": "sounds/reloadSound_28f37f85.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.9434,
+     -0.2448,
+     1.4273
+    ],
+    "damage": 25.0,
+    "accuracy": 38.0,
+    "dps": 115.0
+   },
+   "root_w": [
+    0.9884482017799692,
+    8.611041926259186e-09,
+    0.1515636970046272,
+    0.0,
+    -8.663344132173147e-09,
+    1.0,
+    -3.1521394168859333e-10,
+    0.0,
+    -0.1515636970046272,
+    -1.001475722533616e-09,
+    0.9884482017799692,
+    0.0,
+    -106.14766001426077,
+    -1.1944145568446705,
+    -13.659265475269343,
+    1.0
+   ]
+  },
+  {
+   "node": "BlasterT",
+   "id": "blastert",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_35719.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_medigun (1)",
+     "mesh": "models/parts/w_weapon_medigun_1__17148.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_97705.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 50,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_96f2df86.ogg",
+    "reloadSound": "sounds/reloadSound_28f37f85.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.7868,
+     -0.3078,
+     1.1898
+    ],
+    "damage": 23.0,
+    "accuracy": 54.0,
+    "dps": 90.0
+   },
+   "root_w": [
+    0.9884485825863684,
+    8.611046161886992e-09,
+    0.15156385274697953,
+    0.0,
+    -8.663345014743242e-09,
+    1.0,
+    -3.152140413484232e-10,
+    0.0,
+    -0.15156385274697953,
+    -1.001476987004672e-09,
+    0.9884485825863684,
+    0.0,
+    -106.14765879318773,
+    -1.2544145568446607,
+    -13.659267872888517,
+    1.0
+   ]
+  },
+  {
+   "node": "DuobleDesertEagle",
+   "id": "duobledeserteagle",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_95716.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_deserteagle",
+     "mesh": "models/parts/w_weapon_deserteagle_34403.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_deserteagle (1)",
+     "mesh": "models/parts/w_weapon_deserteagle_1__33040.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_44256.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 18,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_fdd548ed.ogg",
+    "reloadSound": "sounds/reloadSound_e768f5b6.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.5685,
+     -0.3328,
+     1.0392
+    ],
+    "damage": 20.0,
+    "accuracy": 45.0,
+    "dps": 80.0
+   },
+   "root_w": [
+    0.9973565877285567,
+    8.663351038964039e-09,
+    0.07267350040910707,
+    0.0,
+    -8.663344132133669e-09,
+    1.0,
+    -3.1521389351836434e-10,
+    0.0,
+    -0.07267350040910707,
+    -3.1521480108220186e-10,
+    0.9973565877285567,
+    0.0,
+    -106.13603084100454,
+    -1.2544145567942238,
+    -13.81884229801184,
+    1.0
+   ]
+  },
+  {
+   "node": "GrenadeGun",
+   "id": "grenadegun",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_30425.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_grenade_launcher (1)",
+     "mesh": "models/parts/w_weapon_grenade_launcher_1__19615.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_51795.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "damage": 100.0,
+    "accuracy": 60.0,
+    "dps": 140.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345005860317e-09,
+    0.0726734125468448,
+    0.0,
+    -8.663345006288163e-09,
+    1.0,
+    -3.152141183023521e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.15231125930809,
+    -1.2544145568648455,
+    -13.595434735338104,
+    1.0
+   ]
+  },
+  {
+   "node": "BigRevolver",
+   "id": "bigrevolver",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_21588.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_revolver",
+     "mesh": "models/parts/w_weapon_revolver_42912.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_36935.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 18,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_fdd548ed.ogg",
+    "reloadSound": "sounds/reloadSound_e768f5b6.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.6425,
+     -0.3328,
+     1.0442
+    ],
+    "damage": 34.0,
+    "accuracy": 45.0,
+    "dps": 86.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345005860317e-09,
+    0.0726734125468448,
+    0.0,
+    -8.663345006288163e-09,
+    1.0,
+    -3.152141183023521e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603278976179,
+    -1.2544145567942409,
+    -13.818842619298156,
+    1.0
+   ]
+  },
+  {
+   "node": "Knife2",
+   "id": "knife2",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_91572.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_knife",
+     "mesh": "models/parts/w_weapon_knife_35193.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_7097.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "damage": 120.0,
+    "accuracy": 99.0,
+    "dps": 120.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345005860317e-09,
+    0.0726734125468448,
+    0.0,
+    -8.663345006288163e-09,
+    1.0,
+    -3.152141183023521e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603278976179,
+    -1.2544145567942409,
+    -13.818842619298156,
+    1.0
+   ]
+  },
+  {
+   "node": "Mac10",
+   "id": "mac10",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_18590.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_mac10",
+     "mesh": "models/parts/w_weapon_mac10_1525.cgm",
+     "tex": "textures/militia_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_27159.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 50,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_9b263a6f.ogg",
+    "reloadSound": "sounds/reloadSound_e768f5b6.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     0.5274,
+     -0.311,
+     0.8993
+    ],
+    "damage": 20.0,
+    "accuracy": 45.0,
+    "dps": 65.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345005860317e-09,
+    0.0726734125468448,
+    0.0,
+    -8.663345006288163e-09,
+    1.0,
+    -3.152141183023521e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300613138e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603278976179,
+    -1.2544145567942409,
+    -13.818842619298156,
+    1.0
+   ]
+  },
+  {
+   "node": "LightMachineGun",
+   "id": "lightmachinegun",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_40189.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "weapon_light_machinegun",
+     "mesh": "models/parts/w_weapon_light_machinegun_51137.cgm",
+     "tex": "textures/TS_weapons_texture.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_27363.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 50,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_bc181702.ogg",
+    "reloadSound": "sounds/reloadSound_28f37f85.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     1.2009,
+     -0.4189,
+     1.5966
+    ],
+    "damage": 23.0,
+    "accuracy": 30.0,
+    "dps": 85.0
+   },
+   "root_w": [
+    0.9884474554022761,
+    8.611035417612508e-09,
+    0.15156354813321737,
+    0.0,
+    -8.663344119716384e-09,
+    1.0,
+    -3.152140520099144e-10,
+    0.0,
+    -0.15156354813321737,
+    -1.001474557143306e-09,
+    0.9884474554022761,
+    0.0,
+    -106.1476610082799,
+    -1.2544145568446794,
+    -13.659266179388856,
+    1.0
+   ]
+  },
+  {
+   "node": "Axe",
+   "id": "axe",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_15748.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_mw_fire_axe",
+     "mesh": "models/parts/w_scp_mw_fire_axe_26389.cgm",
+     "tex": "textures/scp_mw_d_01.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_1744.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "damage": 65.0,
+    "accuracy": 99.0,
+    "dps": 59.0
+   },
+   "root_w": [
+    0.997355792009761,
+    8.663345005860317e-09,
+    0.0726734125468448,
+    0.0,
+    -8.663345006287599e-09,
+    1.0,
+    -3.1521411831009466e-10,
+    0.0,
+    -0.0726734125468448,
+    -3.152141300535507e-10,
+    0.997355792009761,
+    0.0,
+    -106.13603278976179,
+    -1.2544145567942409,
+    -13.818842619298156,
+    1.0
+   ]
+  },
+  {
+   "node": "AUG",
+   "id": "aug",
+   "parts": [
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_72616.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_77378.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05_drum_mag",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_drum_mag_11692.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05_grip",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_grip_40767.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05_rear_sight",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_rear_sight_80374.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05_scope",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_scope_53889.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05_silencer",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_silencer_88483.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05_trigger",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_trigger_36641.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "scp_we2_assault_rifle_05_mag_clamps (1)",
+     "mesh": "models/parts/w_scp_we2_assault_rifle_05_mag_clamps_1__50511.cgm",
+     "tex": "textures/scp_we2_01_d.png.qoi",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "active": false
+    },
+    {
+     "go": "Mesh",
+     "mesh": "models/parts/w_Mesh_53584.cgm",
+     "tex": "textures/rudy_SC_1.png.qoi",
+     "color": [
+      0.934,
+      0.91,
+      0.815,
+      1.0
+     ],
+     "active": false
+    }
+   ],
+   "stats": {
+    "maxAmmo": 18,
+    "shootDuration": 0.12,
+    "isLoopShooting": 1,
+    "weaponClass": 0,
+    "spread": [
+     0.0,
+     0.0
+    ],
+    "shootSound": "sounds/shootSound_dae4b4c3.ogg",
+    "reloadSound": "sounds/reloadSound_28f37f85.ogg",
+    "dryFireClip": "sounds/dryFireClip_6d85c941.ogg",
+    "muzzle": [
+     1.2687,
+     -0.3737,
+     1.6494
+    ],
+    "damage": 30.0,
+    "accuracy": 30.0,
+    "dps": 92.0
+   },
+   "root_w": [
+    0.9884474554022761,
+    8.611035417612508e-09,
+    0.15156354813321737,
+    0.0,
+    -8.663344119716384e-09,
+    1.0,
+    -3.152140520099144e-10,
+    0.0,
+    -0.15156354813321737,
+    -1.001474557143306e-09,
+    0.9884474554022761,
+    0.0,
+    -106.1476610082799,
+    -1.2544145568446794,
+    -13.659266179388856,
+    1.0
+   ]
+  }
+ ]
+}

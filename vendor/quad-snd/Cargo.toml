@@ -1,0 +1,12 @@
+[package]
+name = "quad-snd"
+version = "0.2.8"
+authors = ["Fedor Logachev <not.fl3@gmail.com>"]
+edition = "2018"
+license = "MIT/Apache-2.0"
+description = "High level and cross platform audio library"
+
+[features]
+default = []
+
+
