@@ -3,6 +3,20 @@
 version = 4
 
 [[package]]
+name = "audrey"
+version = "0.3.0"
+dependencies = [
+ "dasp_frame",
+ "dasp_sample",
+ "hound",
+ "lewton",
+]
+
+[[package]]
+name = "byteorder"
+version = "1.5.1"
+
+[[package]]
 name = "chicken-gun-rs"
 version = "0.1.0"
 dependencies = [
@@ -10,6 +24,17 @@ dependencies = [
  "macroquad",
  "miniquad",
 ]
+
+[[package]]
+name = "dasp_frame"
+version = "0.11.0"
+dependencies = [
+ "dasp_sample",
+]
+
+[[package]]
+name = "dasp_sample"
+version = "0.11.0"
 
 [[package]]
 name = "fontdue"
@@ -21,6 +46,19 @@ dependencies = [
 [[package]]
 name = "glam"
 version = "0.27.0"
+
+[[package]]
+name = "hound"
+version = "3.5.1"
+
+[[package]]
+name = "lewton"
+version = "0.10.2"
+dependencies = [
+ "byteorder",
+ "ogg",
+ "tinyvec",
+]
 
 [[package]]
 name = "libc"
@@ -47,6 +85,14 @@ name = "miniquad"
 version = "0.4.11"
 dependencies = [
  "libc",
+ "winapi",
+]
+
+[[package]]
+name = "ogg"
+version = "0.8.0"
+dependencies = [
+ "byteorder",
 ]
 
 [[package]]
@@ -56,7 +102,38 @@ version = "0.2.3"
 [[package]]
 name = "quad-snd"
 version = "0.2.8"
+dependencies = [
+ "audrey",
+ "winapi",
+]
+
+[[package]]
+name = "tinyvec"
+version = "1.6.1"
+dependencies = [
+ "tinyvec_macros",
+]
+
+[[package]]
+name = "tinyvec_macros"
+version = "0.1.1"
 
 [[package]]
 name = "ttf-parser"
 version = "0.25.1"
+
+[[package]]
+name = "winapi"
+version = "0.3.9"
+dependencies = [
+ "winapi-i686-pc-windows-gnu",
+ "winapi-x86_64-pc-windows-gnu",
+]
+
+[[package]]
+name = "winapi-i686-pc-windows-gnu"
+version = "0.4.0"
+
+[[package]]
+name = "winapi-x86_64-pc-windows-gnu"
+version = "0.4.0"

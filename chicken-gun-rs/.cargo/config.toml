@@ -1,2 +1,6 @@
 [net]
 offline = true
+
+[target.x86_64-pc-windows-gnu]
+linker = "/home/user/rust/bin/ld.lld"
+rustflags = ["-C", "linker-flavor=ld.lld", "-C", "link-self-contained=yes"]

@@ -43,6 +43,24 @@ cargo build --offline --release
 Native build has no audio (no ALSA in this environment); the web build
 routes `quad-snd`'s web backend for `.ogg/.wav` playback.
 
+## Windows .exe
+
+Prebuilt: `ChickenGunRS-Windows.zip` — unzip, run `run.bat`. Includes the
+exe, all assets and sound (WASAPI). Built by cross-compiling from Linux:
+
+```bash
+export PATH=~/rust/bin:$PATH
+# rust-std + rust-mingw for x86_64-pc-windows-gnu installed into ~/rust/lib/rustlib/
+cargo build --offline --release --target x86_64-pc-windows-gnu --bin chicken-gun-rs
+# linker: rust-lld (symlink ~/rust/bin/ld.lld) via .cargo/config.toml
+#   [target.x86_64-pc-windows-gnu]
+#   linker = "<path>/ld.lld"
+#   rustflags = ["-C", "linker-flavor=ld.lld", "-C", "link-self-contained=yes"]
+```
+
+Repackage the zip: copy `target/x86_64-pc-windows-gnu/release/chicken-gun-rs.exe`
++ `assets/` + `run.bat`.
+
 ## Asset pipeline
 
 ```bash

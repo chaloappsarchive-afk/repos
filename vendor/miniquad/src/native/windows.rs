@@ -1096,15 +1096,31 @@ impl WindowsDisplay {
         if self.dpi_aware {
             let pt = POINT { x: 1, y: 1 };
             let hm = MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST);
-            let mut dpix: UINT = 0;
-            let mut dpiy: UINT = 0;
-            let hr = GetDpiForMonitor(
-                hm,
-                MDT_EFFECTIVE_DPI,
-                &mut dpix as *mut _ as _,
-                &mut dpiy as *mut _ as _,
-            );
-            assert_eq!(hr, 0);
+            let mut dpix: UINT = 96;
+            let mut dpiy: UINT = 96;
+            // GetDpiForMonitor lives in shcore.dll; resolve it at runtime so the
+            // exe does not need a shcore import library at link time.
+            let modname: Vec<u16> = "shcore.dll\0".encode_utf16().collect();
+            let hmod = GetModuleHandleW(modname.as_ptr());
+            if !hmod.is_null() {
+                let proc = GetProcAddress(hmod, b"GetDpiForMonitor\0".as_ptr() as *const i8);
+                if !proc.is_null() {
+                    type GetDpiForMonitorFn =
+                        unsafe extern "system" fn(*mut std::ffi::c_void, i32, *mut UINT, *mut UINT)
+                            -> i32;
+                    let f: GetDpiForMonitorFn = std::mem::transmute(proc);
+                    let hr = f(
+                        hm as *mut _,
+                        MDT_EFFECTIVE_DPI as i32,
+                        &mut dpix as *mut _,
+                        &mut dpiy as *mut _,
+                    );
+                    if hr != 0 {
+                        dpix = 96;
+                        dpiy = 96;
+                    }
+                }
+            }
             //  clamp window scale to an integer factor
             self.window_scale = dpix as f32 / 96.0;
         }

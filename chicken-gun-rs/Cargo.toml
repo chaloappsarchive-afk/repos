@@ -13,6 +13,9 @@ miniquad = { path = "../vendor/miniquad" }
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 macroquad = { path = "../vendor/macroquad", features = ["audio"] }
 
+[target.'cfg(target_os = "windows")'.dependencies]
+macroquad = { path = "../vendor/macroquad", features = ["audio"] }
+
 [patch.crates-io]
 macroquad = { path = "../vendor/macroquad" }
 miniquad = { path = "../vendor/miniquad" }
@@ -22,6 +25,16 @@ fontdue = { path = "../vendor/fontdue" }
 ttf-parser = { path = "../vendor/ttf-parser" }
 libc = { path = "../vendor/libc" }
 quad-snd = { path = "../vendor/quad-snd" }
+winapi = { path = "../vendor/winapi" }
+audrey = { path = "../vendor/audrey" }
+hound = { path = "../vendor/hound" }
+lewton = { path = "../vendor/lewton" }
+ogg = { path = "../vendor/ogg" }
+byteorder = { path = "../vendor/byteorder" }
+dasp_sample = { path = "../vendor/dasp/dasp_sample" }
+dasp_frame = { path = "../vendor/dasp/dasp_frame" }
+tinyvec = { path = "../vendor/tinyvec" }
+tinyvec_macros = { path = "../vendor/tinyvec_macros" }
 
 [profile.release]
 opt-level = 3
