@@ -1343,7 +1343,13 @@ def main():
         r = export_projectile(ex, os.path.join(root, 'Assets', 'Prefab', pid + '.prefab'), name)
         if r: extras[name] = r
     # sky + ui textures
-    for tn in ('SimpleSky', 'RedDamage 1', 'ShootIcon2', 'circle-2thin', 'scope_PNG13047'):
+    ui_texs = ('SimpleSky', 'RedDamage 1', 'ShootIcon2', 'circle-2thin', 'circle-1',
+               'scope_PNG13047', 'GunFlash', 'sniper_mode', 'sniper_mode2',
+               'Settings2', 'settings_icon', 'plus', 'Golden_Coin', 'ChatIcon2',
+               '1SN', '3S', 'AK47', 'AUG', 'Axe', 'BigRevolver', 'BlasterT', 'Bow1',
+               'CopSG', 'Crossbow', 'DDEagle', 'GrenadeLauncher01', 'Knife', 'Knife2',
+               'LMchGun', 'Mac10', 'PIRATE_BOSS_WEAPON', 'PirMiniG', 'SSG3000', 'RPG7')
+    for tn in ui_texs:
         p = os.path.join(root, 'Assets', 'Texture2D', tn + '.png')
         if os.path.exists(p):
             qoi = os.path.join('textures', re.sub(r'[^A-Za-z0-9_.-]+', '_', tn) + '.qoi')

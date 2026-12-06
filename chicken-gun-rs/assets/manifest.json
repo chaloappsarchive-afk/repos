@@ -125,10 +125,155 @@
    256,
    256
   ],
+  "ui:circle-1": [
+   "textures/circle-1.qoi",
+   256,
+   256
+  ],
   "ui:scope_PNG13047": [
    "textures/scope_PNG13047.qoi",
    1024,
    512
+  ],
+  "ui:GunFlash": [
+   "textures/GunFlash.qoi",
+   256,
+   256
+  ],
+  "ui:sniper_mode": [
+   "textures/sniper_mode.qoi",
+   256,
+   256
+  ],
+  "ui:sniper_mode2": [
+   "textures/sniper_mode2.qoi",
+   225,
+   225
+  ],
+  "ui:Settings2": [
+   "textures/Settings2.qoi",
+   256,
+   248
+  ],
+  "ui:settings_icon": [
+   "textures/settings_icon.qoi",
+   256,
+   256
+  ],
+  "ui:plus": [
+   "textures/plus.qoi",
+   256,
+   256
+  ],
+  "ui:Golden_Coin": [
+   "textures/Golden_Coin.qoi",
+   256,
+   256
+  ],
+  "ui:ChatIcon2": [
+   "textures/ChatIcon2.qoi",
+   256,
+   256
+  ],
+  "ui:1SN": [
+   "textures/1SN.qoi",
+   256,
+   89
+  ],
+  "ui:3S": [
+   "textures/3S.qoi",
+   256,
+   99
+  ],
+  "ui:AK47": [
+   "textures/AK47.qoi",
+   256,
+   113
+  ],
+  "ui:AUG": [
+   "textures/AUG.qoi",
+   256,
+   148
+  ],
+  "ui:Axe": [
+   "textures/Axe.qoi",
+   256,
+   146
+  ],
+  "ui:BigRevolver": [
+   "textures/BigRevolver.qoi",
+   256,
+   153
+  ],
+  "ui:BlasterT": [
+   "textures/BlasterT.qoi",
+   256,
+   144
+  ],
+  "ui:Bow1": [
+   "textures/Bow1.qoi",
+   256,
+   256
+  ],
+  "ui:CopSG": [
+   "textures/CopSG.qoi",
+   256,
+   136
+  ],
+  "ui:Crossbow": [
+   "textures/Crossbow.qoi",
+   256,
+   121
+  ],
+  "ui:DDEagle": [
+   "textures/DDEagle.qoi",
+   256,
+   190
+  ],
+  "ui:GrenadeLauncher01": [
+   "textures/GrenadeLauncher01.qoi",
+   256,
+   141
+  ],
+  "ui:Knife": [
+   "textures/Knife.qoi",
+   256,
+   228
+  ],
+  "ui:Knife2": [
+   "textures/Knife2.qoi",
+   256,
+   244
+  ],
+  "ui:LMchGun": [
+   "textures/LMchGun.qoi",
+   256,
+   133
+  ],
+  "ui:Mac10": [
+   "textures/Mac10.qoi",
+   256,
+   222
+  ],
+  "ui:PIRATE_BOSS_WEAPON": [
+   "textures/PIRATE_BOSS_WEAPON.qoi",
+   256,
+   256
+  ],
+  "ui:PirMiniG": [
+   "textures/PirMiniG.qoi",
+   256,
+   195
+  ],
+  "ui:SSG3000": [
+   "textures/SSG3000.qoi",
+   256,
+   91
+  ],
+  "ui:RPG7": [
+   "textures/RPG7.qoi",
+   256,
+   115
   ]
  },
  "sounds": {
