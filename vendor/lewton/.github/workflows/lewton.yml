@@ -1,0 +1,41 @@
+name: lewton
+
+on: [push, pull_request]
+
+jobs:
+  build:
+
+    strategy:
+      matrix:
+        os: [macOS-latest, ubuntu-latest, windows-latest]
+        toolchain: [stable, 1.56.1]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - uses: actions/checkout@master
+    - name: Install Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: ${{ matrix.toolchain }}
+        override: true
+    - name: Run no-default-features builds
+      env:
+        RUSTFLAGS: -D warnings
+      run: |
+        cargo test --verbose --no-default-features
+        cargo doc --verbose --no-default-features
+    - name: Run all-features builds
+      env:
+        RUSTFLAGS: -D warnings
+      run: |
+        cargo test --verbose --all-features
+        cargo doc --verbose --all-features
+    - name: Run cmp tests
+      env:
+        RUSTFLAGS: -D warnings
+      if: (matrix.toolchain == '1.56.1') && (matrix.os != 'windows-latest')
+      run: |
+        sed -i.bak "/^vorb.*/d;s/#v/v/" dev/cmp/Cargo.toml
+        cargo update -p vorbis-sys:0.0.8
+        cargo test --verbose --release -p cmp
