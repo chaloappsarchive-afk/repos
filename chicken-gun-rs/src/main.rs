@@ -78,6 +78,36 @@ struct KillFeed {
     t: f32,
 }
 
+// mobile-style controls (like the original): left joystick, right look-drag, buttons
+struct TouchCtl {
+    seen: bool,
+    move_id: Option<u64>,
+    move_anchor: Vec2,
+    move_vec: Vec2, // -1..1
+    look_id: Option<u64>,
+    look_last: Vec2,
+    fire: bool,
+    jump_req: bool,
+    grenade_req: bool,
+    aim_req: bool,
+}
+impl TouchCtl {
+    fn new() -> TouchCtl {
+        TouchCtl {
+            seen: false,
+            move_id: None,
+            move_anchor: Vec2::ZERO,
+            move_vec: Vec2::ZERO,
+            look_id: None,
+            look_last: Vec2::ZERO,
+            fire: false,
+            jump_req: false,
+            grenade_req: false,
+            aim_req: false,
+        }
+    }
+}
+
 // ---------- sounds ----------
 struct Snd {
     map: HashMap<String, Sound>,
@@ -216,6 +246,22 @@ fn wmeta(id: &str) -> (Option<&'static str>, &'static str) {
     }
 }
 
+fn draw_icon_ex(tex: &Texture2D, c: Vec2, box_w: f32, box_h: f32, tint: Color) {
+    let s = (box_w / tex.width()).min(box_h / tex.height());
+    let w = tex.width() * s;
+    let h = tex.height() * s;
+    draw_texture_ex(
+        tex,
+        c.x - w / 2.0,
+        c.y - h / 2.0,
+        tint,
+        DrawTextureParams {
+            dest_size: Some(vec2(w, h)),
+            ..Default::default()
+        },
+    );
+}
+
 fn quad_verts(
     center: Vec3,
     right: Vec3,
@@ -247,6 +293,14 @@ fn panel(x: f32, y: f32, w: f32, h: f32) {
 fn button(x: f32, y: f32, w: f32, h: f32, label: &str) -> bool {
     let (mx, my) = mouse_position();
     let hov = mx >= x && mx <= x + w && my >= y && my <= y + h;
+    for tch in macroquad::input::touches() {
+        let p = tch.position;
+        if p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h {
+            if tch.phase == macroquad::input::TouchPhase::Ended {
+                return true;
+            }
+        }
+    }
     let c = if hov {
         Color::new(0.95, 0.75, 0.2, 0.95)
     } else {
@@ -435,6 +489,11 @@ async fn main() {
         "plus",
         "Golden_Coin",
         "ChatIcon2",
+        "TouchpadSprite",
+        "ButtonSpacebarSprite",
+        "the_button",
+        "CarrerButtonUp",
+        "chicken_egg.png",
         "1SN",
         "3S",
         "AK47",
@@ -503,6 +562,7 @@ async fn main() {
     let mut player_deaths = 0i32;
     let mut grenade_count = 3i32;
     let mut paused = false;
+    let mut tc = TouchCtl::new();
     let mut extra_gpu: HashMap<String, (miniquad::BufferId, miniquad::BufferId, i32, Vec3)> =
         HashMap::new();
 
@@ -707,15 +767,20 @@ async fn main() {
                         k += 1;
                     } else if !ui_queue.is_empty() {
                         let name = ui_queue.remove(0);
-                        let p = format!("assets/textures/{}.qoi", name);
-                        if let Ok(bytes) = fread(&p).await {
-                            if let Ok((w, h, rgba)) = qoi::decode(&bytes) {
-                                let img = macroquad::texture::Image {
-                                    bytes: rgba,
-                                    width: w as u16,
-                                    height: h as u16,
-                                };
-                                ui_tex.insert(name, Texture2D::from_image(&img));
+                        for p in [
+                            format!("assets/textures/{}.qoi", name),
+                            format!("assets/textures/{}.png.qoi", name),
+                        ] {
+                            if let Ok(bytes) = fread(&p).await {
+                                if let Ok((w, h, rgba)) = qoi::decode(&bytes) {
+                                    let img = macroquad::texture::Image {
+                                        bytes: rgba,
+                                        width: w as u16,
+                                        height: h as u16,
+                                    };
+                                    ui_tex.insert(name, Texture2D::from_image(&img));
+                                }
+                                break;
                             }
                         }
                     } else {
@@ -933,6 +998,13 @@ async fn main() {
                 let rg = rig.as_ref().unwrap();
                 let wmeta_cur = wmeta(&weapons[cur_w].id);
 
+                // touch control rects (mobile layout, like the original)
+                let fire_r = Rect::new(sw - 150.0, sh - 150.0, 120.0, 120.0);
+                let jump_r = Rect::new(sw - 270.0, sh - 130.0, 92.0, 92.0);
+                let nade_r = Rect::new(sw - 270.0, sh - 260.0, 92.0, 92.0);
+                let wep_r = Rect::new(sw - 150.0, sh - 290.0, 110.0, 110.0);
+                let pause_r = Rect::new(sw - 84.0, 14.0, 70.0, 70.0);
+
                 // ---------- input ----------
                 if is_key_pressed(KeyCode::Escape) {
                     if wmenu_open {
@@ -1026,14 +1098,84 @@ async fn main() {
                     mouse_prev = Some((mx, my));
                 }
 
+                // ---------- touch input (mobile-style, like the original) ----------
+                let touches = macroquad::input::touches();
+                if !touches.is_empty() {
+                    tc.seen = true;
+                }
+                if !paused {
+                    let mut fire = false;
+                    for tch in touches.iter() {
+                        let p = tch.position;
+                        let in_rect = |r: Rect| p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+                        match tch.phase {
+                            macroquad::input::TouchPhase::Started => {
+                                if in_rect(fire_r) {
+                                    fire = true;
+                                } else if in_rect(jump_r) {
+                                    tc.jump_req = true;
+                                } else if in_rect(nade_r) {
+                                    tc.grenade_req = true;
+                                } else if in_rect(wep_r) {
+                                    wmenu_open = !wmenu_open;
+                                } else if in_rect(pause_r) {
+                                    paused = true;
+                                    grabbed = false;
+                                    set_cursor_grab(false);
+                                    show_mouse(true);
+                                } else if p.x < sw * 0.42 && p.y > sh * 0.35 && tc.move_id.is_none()
+                                {
+                                    tc.move_id = Some(tch.id);
+                                    tc.move_anchor = p;
+                                    tc.move_vec = Vec2::ZERO;
+                                } else if tc.look_id.is_none() {
+                                    tc.look_id = Some(tch.id);
+                                    tc.look_last = p;
+                                }
+                            }
+                            macroquad::input::TouchPhase::Moved
+                            | macroquad::input::TouchPhase::Stationary => {
+                                if tc.move_id == Some(tch.id) {
+                                    let d = p - tc.move_anchor;
+                                    let r = 76.0f32;
+                                    tc.move_vec = (d / r).clamp_length_max(1.0);
+                                } else if tc.look_id == Some(tch.id) {
+                                    let d = p - tc.look_last;
+                                    cam.yaw += d.x * 0.0045;
+                                    cam.pitch = (cam.pitch - d.y * 0.0045).clamp(-1.5, 1.5);
+                                    tc.look_last = p;
+                                }
+                                if in_rect(fire_r) {
+                                    fire = true;
+                                }
+                            }
+                            macroquad::input::TouchPhase::Ended
+                            | macroquad::input::TouchPhase::Cancelled => {
+                                if tc.move_id == Some(tch.id) {
+                                    tc.move_id = None;
+                                    tc.move_vec = Vec2::ZERO;
+                                }
+                                if tc.look_id == Some(tch.id) {
+                                    tc.look_id = None;
+                                }
+                            }
+                        }
+                    }
+                    tc.fire = fire;
+                } else {
+                    tc.fire = false;
+                    tc.move_vec = Vec2::ZERO;
+                }
+
                 // grenade quick throw
                 if !paused
-                    && is_key_pressed(KeyCode::G)
+                    && (is_key_pressed(KeyCode::G) || tc.grenade_req)
                     && grenade_count > 0
-                    && grabbed
+                    && (grabbed || tc.seen)
                     && !wmenu_open
                     && player.dead_t <= 0.0
                 {
+                    tc.grenade_req = false;
                     grenade_count -= 1;
                     let dir = cam.forward();
                     projectiles.push(Projectile {
@@ -1055,7 +1197,10 @@ async fn main() {
                 }
 
                 // ---------- movement ----------
-                let move_ok = grabbed && !wmenu_open && !paused && player.dead_t <= 0.0;
+                let move_ok = ((grabbed && !wmenu_open) || tc.seen)
+                    && !wmenu_open
+                    && !paused
+                    && player.dead_t <= 0.0;
                 let fwd = Vec3::new(cam.yaw.sin(), 0.0, -cam.yaw.cos());
                 let right = Vec3::new(cam.yaw.cos(), 0.0, cam.yaw.sin());
                 let mut mv = Vec3::ZERO;
@@ -1073,15 +1218,27 @@ async fn main() {
                         mv += right;
                     }
                 }
-                let moving = mv.length_squared() > 0.01;
+                let mut moving = mv.length_squared() > 0.01;
                 if moving {
                     mv = mv.normalize() * RUN;
+                }
+                // touch joystick (mobile-style): full analog velocity
+                if tc.move_vec.length_squared() > 0.01 {
+                    let jm = (fwd * -tc.move_vec.y + right * tc.move_vec.x)
+                        .clamp_length_max(1.0)
+                        * RUN;
+                    if !moving {
+                        mv = jm;
+                    }
+                    moving = true;
                 }
                 player.vel.x = mv.x;
                 player.vel.z = mv.z;
                 let fall_speed = player.vel.y;
                 player.vel.y -= GRAV * dt;
-                if player.on_ground && move_ok && is_key_down(KeyCode::Space) {
+                let jump_now = (is_key_down(KeyCode::Space) || tc.jump_req) && !wmenu_open;
+                tc.jump_req = false;
+                if player.on_ground && move_ok && jump_now {
                     player.vel.y = JUMP_V;
                     player.on_ground = false;
                     if let Some(s) = &snd {
@@ -1447,9 +1604,12 @@ async fn main() {
                 // ---------- shooting ----------
                 cooldown -= dt;
                 reloading -= dt;
-                if reloading <= 0.0 && grabbed && !wmenu_open && !just_grabbed
+                let touch_shoot = tc.fire && !wmenu_open && !paused && player.dead_t <= 0.0;
+                if reloading <= 0.0
+                    && ((grabbed && !wmenu_open && !just_grabbed
+                        && is_mouse_button_down(MouseButton::Left))
+                        || touch_shoot)
                     && player.dead_t <= 0.0
-                    && is_mouse_button_down(MouseButton::Left)
                     && cooldown <= 0.0
                 {
                     let w = &weapons[cur_w];
@@ -1961,6 +2121,65 @@ async fn main() {
                     Color::new(1.0, 0.9, 0.6, 0.9),
                 );
 
+                // touch HUD (mobile layout like the original)
+                if tc.seen {
+                    // joystick base + knob (TouchpadSprite from the game)
+                    let jc = if let Some(_) = tc.move_id {
+                        tc.move_anchor
+                    } else {
+                        vec2(sw * 0.16, sh * 0.72)
+                    };
+                    if let Some(tp) = ui_tex.get("TouchpadSprite") {
+                        draw_icon(tp, jc.x, jc.y, 168.0, 168.0);
+                    } else {
+                        draw_circle(jc.x, jc.y, 84.0, Color::new(1.0, 1.0, 1.0, 0.18));
+                        draw_circle_lines(jc.x, jc.y, 84.0, 3.0, Color::new(1.0, 1.0, 1.0, 0.5));
+                    }
+                    let knob = jc + tc.move_vec * 60.0;
+                    if let Some(c1) = ui_tex.get("circle-1") {
+                        draw_icon(c1, knob.x, knob.y, 76.0, 76.0);
+                    } else {
+                        draw_circle(knob.x, knob.y, 36.0, Color::new(1.0, 1.0, 1.0, 0.55));
+                    }
+                    // fire button (ShootIcon2 from the game)
+                    let fc = Color::new(1.0, 1.0, 1.0, if tc.fire { 1.0 } else { 0.85 });
+                    draw_rectangle(fire_r.x, fire_r.y, fire_r.w, fire_r.h,
+                        Color::new(0.1, 0.1, 0.12, 0.5));
+                    if let Some(si) = ui_tex.get("ShootIcon2") {
+                        draw_icon_ex(si, fire_r.center(), 108.0, 108.0, fc);
+                    }
+                    draw_rectangle_lines(fire_r.x, fire_r.y, fire_r.w, fire_r.h, 2.0,
+                        Color::new(1.0, 1.0, 1.0, 0.35));
+                    // jump button
+                    draw_rectangle(jump_r.x, jump_r.y, jump_r.w, jump_r.h,
+                        Color::new(0.1, 0.1, 0.12, 0.5));
+                    if let Some(bs) = ui_tex.get("ButtonSpacebarSprite") {
+                        draw_icon(bs, jump_r.center().x, jump_r.center().y, 80.0, 80.0);
+                    }
+                    draw_text("JUMP", jump_r.x + 14.0, jump_r.y + 24.0, 24.0,
+                        Color::new(1.0, 1.0, 1.0, 0.8));
+                    // grenade button (egg from the game)
+                    draw_rectangle(nade_r.x, nade_r.y, nade_r.w, nade_r.h,
+                        Color::new(0.1, 0.1, 0.12, 0.5));
+                    if let Some(eg) = ui_tex.get("chicken_egg.png") {
+                        draw_icon(eg, nade_r.center().x, nade_r.center().y, 76.0, 76.0);
+                    }
+                    draw_text(&format!("x{}", grenade_count), nade_r.x + 30.0, nade_r.y + 24.0, 24.0,
+                        Color::new(1.0, 1.0, 1.0, 0.8));
+                    // weapon button (current weapon icon)
+                    draw_rectangle(wep_r.x, wep_r.y, wep_r.w, wep_r.h,
+                        Color::new(0.1, 0.1, 0.12, 0.5));
+                    if let Some(icon) = wmeta_cur.0.and_then(|n| ui_tex.get(n)) {
+                        draw_icon(icon, wep_r.center().x, wep_r.center().y, 96.0, 96.0);
+                    }
+                    draw_rectangle_lines(wep_r.x, wep_r.y, wep_r.w, wep_r.h, 2.0,
+                        Color::new(1.0, 0.85, 0.3, 0.6));
+                    // pause button (settings icon)
+                    if let Some(st) = ui_tex.get("settings_icon") {
+                        draw_icon(st, pause_r.center().x, pause_r.center().y, 56.0, 56.0);
+                    }
+                }
+
                 // pause panel
                 if paused {
                     draw_rectangle(0.0, 0.0, sw, sh, Color::new(0.0, 0.0, 0.02, 0.65));
@@ -1975,6 +2194,32 @@ async fn main() {
                     if button(mx - 170.0, sh / 2.0 - 20.0, 340.0, 60.0, "WEAPONS") {
                         paused = false;
                         wmenu_open = true;
+                    }
+                    // scoreboard (bots + you, sorted by frags)
+                    {
+                        let mut rows: Vec<(String, i32, i32)> = bots
+                            .iter()
+                            .map(|b| (b.name.clone(), b.kills, b.deaths))
+                            .collect();
+                        rows.push(("You".to_string(), player_kills, player_deaths));
+                        rows.sort_by(|a, b| b.1.cmp(&a.1).then(a.2.cmp(&b.2)));
+                        let tx = mx + 220.0;
+                        draw_text("SCORE", tx, sh / 2.0 - 140.0, 34.0, YELLOW);
+                        for (i, (n, k, d)) in rows.iter().enumerate() {
+                            let yy = sh / 2.0 - 100.0 + 30.0 * i as f32;
+                            let col = if n == "You" {
+                                Color::new(1.0, 0.85, 0.4, 1.0)
+                            } else {
+                                Color::new(1.0, 1.0, 1.0, 0.85)
+                            };
+                            draw_text(
+                                &format!("{}. {}   {} / {}", i + 1, n, k, d),
+                                tx,
+                                yy,
+                                30.0,
+                                col,
+                            );
+                        }
                     }
                     if button(mx - 170.0, sh / 2.0 + 60.0, 340.0, 60.0, "MAIN MENU") {
                         paused = false;
@@ -2084,7 +2329,21 @@ fn draw_weapon_menu(
             22.0,
             Color::new(1.0, 1.0, 1.0, 0.5),
         );
-        if hov && is_mouse_button_released(MouseButton::Left) {
+        let mut touched = false;
+        for tch in macroquad::input::touches() {
+            let p = tch.position;
+            if matches!(
+                tch.phase,
+                macroquad::input::TouchPhase::Started | macroquad::input::TouchPhase::Ended
+            ) && p.x >= cx
+                && p.x <= cx + cell_w
+                && p.y >= cy
+                && p.y <= cy + cell_h
+            {
+                touched = true;
+            }
+        }
+        if (hov && is_mouse_button_released(MouseButton::Left)) || touched {
             select(i);
         }
     }

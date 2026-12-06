@@ -175,6 +175,26 @@
    256,
    256
   ],
+  "ui:TouchpadSprite": [
+   "textures/TouchpadSprite.qoi",
+   512,
+   256
+  ],
+  "ui:ButtonSpacebarSprite": [
+   "textures/ButtonSpacebarSprite.qoi",
+   1024,
+   256
+  ],
+  "ui:the_button": [
+   "textures/the_button.qoi",
+   512,
+   170
+  ],
+  "ui:CarrerButtonUp": [
+   "textures/CarrerButtonUp.qoi",
+   128,
+   128
+  ],
   "ui:1SN": [
    "textures/1SN.qoi",
    256,

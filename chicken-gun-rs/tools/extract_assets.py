@@ -1347,6 +1347,7 @@ def main():
     ui_texs = ('SimpleSky', 'RedDamage 1', 'ShootIcon2', 'circle-2thin', 'circle-1',
                'scope_PNG13047', 'GunFlash', 'sniper_mode', 'sniper_mode2',
                'Settings2', 'settings_icon', 'plus', 'Golden_Coin', 'ChatIcon2',
+               'TouchpadSprite', 'ButtonSpacebarSprite', 'the_button', 'CarrerButtonUp',
                '1SN', '3S', 'AK47', 'AUG', 'Axe', 'BigRevolver', 'BlasterT', 'Bow1',
                'CopSG', 'Crossbow', 'DDEagle', 'GrenadeLauncher01', 'Knife', 'Knife2',
                'LMchGun', 'Mac10', 'PIRATE_BOSS_WEAPON', 'PirMiniG', 'SSG3000', 'RPG7')

@@ -320,7 +320,7 @@ impl Context {
             screen_width,
             screen_height,
 
-            simulate_mouse_with_touch: true,
+            simulate_mouse_with_touch: false,
 
             keys_down: HashSet::new(),
             keys_pressed: HashSet::new(),
