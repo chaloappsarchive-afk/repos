@@ -345,6 +345,7 @@ def qoi_encode(pixels, w, h, channels=4):
         hash_pos = ((r*3 + g*5 + b*7 + a*11) % 64)
         if index[hash_pos] == bytes([r, g, b, a]):
             out.append(QOI_OP_INDEX | hash_pos)
+            px = bytes([r, g, b, a])  # QOI spec: INDEX sets px to the indexed pixel
         else:
             index[hash_pos] = bytes([r, g, b, a])
             pr, pg, pb, pa = px

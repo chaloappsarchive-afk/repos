@@ -7,7 +7,7 @@ mod gfx;
 mod json;
 mod qoi;
 
-use data::{fread, Collider, Rig, SceneData, Weapon, WStats};
+use data::{fread, Collider, Extras, Rig, SceneData, Weapon, WStats};
 use data::{load_chicken, load_scene, is_melee};
 use gfx::{Camera, Gfx, U3d};
 use glam::{Mat4, Vec3, Vec4};
@@ -37,10 +37,45 @@ const SENS: f32 = 0.0022;
 struct Effect {
     pos: Vec3,
     normal: Vec3,
-    kind: u8, // 0 flash 1 tracer 2 impact
+    kind: u8, // 0 flash 1 tracer 2 impact 3 explosion
     to: Vec3,
     t: f32,
     life: f32,
+}
+
+struct Bot {
+    pos: Vec3,
+    vel: Vec3,
+    yaw: f32,
+    hp: f32,
+    alive: bool,
+    respawn: f32,
+    name: String,
+    kills: i32,
+    deaths: i32,
+    widx: usize,
+    target: Vec3,
+    think: f32,
+    fire_t: f32,
+}
+
+struct Projectile {
+    pos: Vec3,
+    vel: Vec3,
+    fuse: f32,
+}
+
+struct Pickup {
+    pos: Vec3,
+    kind: u8, // 0 heart 1 ammo
+    active: bool,
+    respawn: f32,
+}
+
+struct KillFeed {
+    from: String,
+    to: String,
+    t: f32,
 }
 
 // ---------- sounds ----------
@@ -50,6 +85,9 @@ struct Snd {
     jump: Option<Sound>,
     step: Option<Sound>,
     hit: Option<Sound>,
+    pickup: Option<Sound>,
+    boom: Option<Sound>,
+    scream: Option<Sound>,
 }
 impl Snd {
     async fn new(weapons: &[Weapon]) -> (Snd, usize) {
@@ -80,6 +118,9 @@ impl Snd {
         let jump = load_opt("sounds/Jump.wav").await;
         let step = load_opt("sounds/Footstep1.ogg").await;
         let hit = load_opt("sounds/hit07.ogg").await;
+        let pickup = load_opt("sounds/AmmoSound.ogg").await;
+        let boom = load_opt("sounds/bomb_explosion2.ogg").await;
+        let scream = load_opt("sounds/scream7.ogg").await;
         (
             Snd {
                 map,
@@ -87,8 +128,11 @@ impl Snd {
                 jump,
                 step,
                 hit,
+                pickup,
+                boom,
+                scream,
             },
-            total + 4,
+            total + 7,
         )
     }
     fn play(&self, p: &str) {
@@ -142,6 +186,7 @@ struct Player {
     hurt_flash: f32,
     step_t: f32,
     dead_t: f32,
+    last_hit_by: String,
 }
 
 // ---------- weapon meta (icons + display names from the original) ----------
@@ -241,6 +286,95 @@ fn draw_icon(tex: &Texture2D, cx: f32, cy: f32, box_w: f32, box_h: f32) -> Rect 
     r
 }
 
+fn ray_sphere(ro: Vec3, rd: Vec3, c: Vec3, r: f32) -> Option<f32> {
+    let oc = ro - c;
+    let b = oc.dot(rd);
+    let cc = oc.length_squared() - r * r;
+    let disc = b * b - cc;
+    if disc < 0.0 {
+        return None;
+    }
+    let t = -b - disc.sqrt();
+    if t > 0.01 {
+        Some(t)
+    } else {
+        None
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn explosion(
+    pos: Vec3,
+    radius: f32,
+    max_dmg: f32,
+    killer: &str,
+    effects: &mut Vec<Effect>,
+    bots: &mut [Bot],
+    player: &mut Player,
+    snd: Option<&Snd>,
+    killfeed: &mut Vec<KillFeed>,
+    player_kills: &mut i32,
+) {
+    effects.push(Effect {
+        pos,
+        normal: Vec3::Y,
+        kind: 3,
+        to: Vec3::ZERO,
+        t: 0.0,
+        life: 0.5,
+    });
+    if let Some(s) = snd {
+        if let Some(b) = &s.boom {
+            play_sound(
+                b,
+                PlaySoundParams {
+                    looped: false,
+                    volume: 1.0,
+                },
+            );
+        }
+    }
+    for b in bots.iter_mut() {
+        if !b.alive {
+            continue;
+        }
+        let d = (b.pos + Vec3::Y * 0.8 - pos).length();
+        if d < radius {
+            b.hp -= max_dmg * (1.0 - d / radius);
+            if b.hp <= 0.0 {
+                b.alive = false;
+                b.deaths += 1;
+                b.respawn = 4.0;
+                if killer == "You" {
+                    *player_kills += 1;
+                    killfeed.push(KillFeed {
+                        from: "You".to_string(),
+                        to: b.name.clone(),
+                        t: 0.0,
+                    });
+                }
+                if let Some(s) = snd {
+                    if let Some(sc) = &s.scream {
+                        play_sound(
+                            sc,
+                            PlaySoundParams {
+                                looped: false,
+                                volume: 0.8,
+                            },
+                        );
+                    }
+                }
+            }
+        }
+    }
+    let d = (player.pos + Vec3::Y * 0.9 - pos).length();
+    if d < radius && player.dead_t <= 0.0 {
+        player.hp -= max_dmg * (1.0 - d / radius);
+        player.hurt_flash = 1.0;
+        player.last_hit_by = killer.to_string();
+    }
+}
+
 #[macroquad::main(conf)]
 async fn main() {
     let ctx = macroquad::get_quad_context();
@@ -335,6 +469,7 @@ async fn main() {
         hurt_flash: 0.0,
         step_t: 0.0,
         dead_t: 0.0,
+        last_hit_by: "world".to_string(),
     };
     let mut cam = Camera {
         pos: Vec3::ZERO,
@@ -359,6 +494,17 @@ async fn main() {
     let mut aiming = false;
     let mut music_started = false;
     let mut fps_smooth = 0f32;
+    let mut extras: Option<Extras> = None;
+    let mut bots: Vec<Bot> = Vec::new();
+    let mut projectiles: Vec<Projectile> = Vec::new();
+    let mut pickups: Vec<Pickup> = Vec::new();
+    let mut killfeed: Vec<KillFeed> = Vec::new();
+    let mut player_kills = 0i32;
+    let mut player_deaths = 0i32;
+    let mut grenade_count = 3i32;
+    let mut paused = false;
+    let mut extra_gpu: HashMap<String, (miniquad::BufferId, miniquad::BufferId, i32, Vec3)> =
+        HashMap::new();
 
     fn draw_world(
         ctx: &mut dyn miniquad::RenderingBackend,
@@ -498,6 +644,34 @@ async fn main() {
                         load_pct = 0.35;
                         cur_w = weapons.iter().position(|w| w.id == "ak47").unwrap_or(0);
                         ammos = weapons.iter().map(|w| w.stats.max_ammo).collect();
+                        match data::load_extras().await {
+                            Ok(x) => {
+                                let mesh_center = |verts: &Vec<gfx::Vtx>| -> Vec3 {
+                                    let mut mn = Vec3::splat(f32::MAX);
+                                    let mut mx = Vec3::splat(f32::MIN);
+                                    for v in verts {
+                                        let p = Vec3::new(v.pos[0], v.pos[1], v.pos[2]);
+                                        mn = mn.min(p);
+                                        mx = mx.max(p);
+                                    }
+                                    (mn + mx) * 0.5
+                                };
+                                let ctx3 = macroquad::get_quad_context();
+                                for (name, geo) in [
+                                    ("heart", &x.heart),
+                                    ("ammo", &x.ammo),
+                                    ("egg", &x.egg_grenade),
+                                ] {
+                                    let (vb, ib) =
+                                        Gfx::mesh_buffers(ctx3, &geo.0, &geo.1);
+                                    let c = mesh_center(&geo.0);
+                                    extra_gpu
+                                        .insert(name.to_string(), (vb, ib, geo.1.len() as i32, c));
+                                }
+                                extras = Some(x);
+                            }
+                            Err(e) => eprintln!("extras: {}", e),
+                        }
                         mode = Mode::LoadTex(0);
                     }
                     Err(e) => error_msg = Some(format!("chicken: {}", e)),
@@ -636,6 +810,89 @@ async fn main() {
                             set_cursor_grab(true);
                             show_mouse(false);
                             mouse_prev = None;
+                            grenade_count = 3;
+                            player_kills = 0;
+                            player_deaths = 0;
+                            killfeed.clear();
+                            projectiles.clear();
+                            // bots
+                            bots.clear();
+                            if let Some(x) = &extras {
+                                let mut used: Vec<String> = Vec::new();
+                                for bi in 0..8usize {
+                                    let name = x.names.get(bi * 3 % x.names.len().max(1)).cloned().unwrap_or_else(|| format!("Bot{}", bi + 1));
+                                    let _ = used.get(0);
+                                    bots.push(Bot {
+                                        pos: sc.spawn + Vec3::new(
+                                            macroquad::rand::gen_range(-25.0, 25.0),
+                                            0.0,
+                                            macroquad::rand::gen_range(-25.0, 25.0),
+                                        ),
+                                        vel: Vec3::ZERO,
+                                        yaw: 0.0,
+                                        hp: 100.0,
+                                        alive: true,
+                                        respawn: 0.0,
+                                        name,
+                                        kills: 0,
+                                        deaths: 0,
+                                        widx: (bi * 5) % weapons.len(),
+                                        target: sc.spawn,
+                                        think: 0.0,
+                                        fire_t: 2.0,
+                                    });
+                                }
+                                // snap bots onto ground
+                                for b in bots.iter_mut() {
+                                    let ro = Vec3::new(b.pos.x, 60.0, b.pos.z);
+                                    let rd = Vec3::new(0.0, -1.0, 0.0);
+                                    let mut best: Option<f32> = None;
+                                    for c in sc.colliders.iter() {
+                                        if c.trig { continue; }
+                                        if let Some((t, n)) = c.ray(ro, rd) {
+                                            if n.y > 0.6 && best.map_or(true, |bt| t < bt) {
+                                                best = Some(t);
+                                            }
+                                        }
+                                    }
+                                    if let Some(t) = best {
+                                        b.pos.y = 60.0 - t;
+                                    }
+                                }
+                            }
+                            // pickups
+                            pickups.clear();
+                            for (kind, dx, dz) in [
+                                (0u8, 8.0f32, 8.0f32),
+                                (0u8, -14.0, 18.0),
+                                (0u8, 28.0, -6.0),
+                                (1u8, 2.0, -18.0),
+                                (1u8, 24.0, 14.0),
+                                (1u8, -22.0, -8.0),
+                            ]
+                            .iter()
+                            {
+                                let x = sc.spawn.x + *dx;
+                                let z = sc.spawn.z + *dz;
+                                let ro = Vec3::new(x, 60.0, z);
+                                let rd = Vec3::new(0.0, -1.0, 0.0);
+                                let mut y = sc.spawn.y + 1.0;
+                                for c in sc.colliders.iter() {
+                                    if c.trig { continue; }
+                                    if let Some((t, n)) = c.ray(ro, rd) {
+                                        if n.y > 0.6 && 60.0 - t < y {
+                                            y = 60.0 - t;
+                                        }
+                                    }
+                                }
+                                pickups.push(Pickup {
+                                    pos: Vec3::new(x, y + 0.9, z),
+                                    kind: *kind,
+                                    active: true,
+                                    respawn: 0.0,
+                                });
+                            }
+                            paused = false;
                             mode = Mode::Game;
                         }
                         if button(mx - bw / 2.0, sh - 220.0, bw, 64.0, "WEAPONS") {
@@ -684,10 +941,16 @@ async fn main() {
                         set_cursor_grab(true);
                         show_mouse(false);
                     } else {
-                        grabbed = false;
-                        set_cursor_grab(false);
-                        show_mouse(true);
-                        wmenu_open = false;
+                        paused = !paused;
+                        if paused {
+                            grabbed = false;
+                            set_cursor_grab(false);
+                            show_mouse(true);
+                        } else {
+                            grabbed = true;
+                            set_cursor_grab(true);
+                            show_mouse(false);
+                        }
                     }
                 }
                 if is_mouse_button_pressed(MouseButton::Left) && !grabbed && !wmenu_open {
@@ -763,8 +1026,36 @@ async fn main() {
                     mouse_prev = Some((mx, my));
                 }
 
+                // grenade quick throw
+                if !paused
+                    && is_key_pressed(KeyCode::G)
+                    && grenade_count > 0
+                    && grabbed
+                    && !wmenu_open
+                    && player.dead_t <= 0.0
+                {
+                    grenade_count -= 1;
+                    let dir = cam.forward();
+                    projectiles.push(Projectile {
+                        pos: cam.pos + dir * 0.6,
+                        vel: dir * 13.0 + Vec3::Y * 3.5,
+                        fuse: 2.5,
+                    });
+                    if let Some(s) = &snd {
+                        if let Some(p) = &s.pickup {
+                            play_sound(
+                                p,
+                                PlaySoundParams {
+                                    looped: false,
+                                    volume: 0.6,
+                                },
+                            );
+                        }
+                    }
+                }
+
                 // ---------- movement ----------
-                let move_ok = grabbed && !wmenu_open && player.dead_t <= 0.0;
+                let move_ok = grabbed && !wmenu_open && !paused && player.dead_t <= 0.0;
                 let fwd = Vec3::new(cam.yaw.sin(), 0.0, -cam.yaw.cos());
                 let right = Vec3::new(cam.yaw.cos(), 0.0, cam.yaw.sin());
                 let mut mv = Vec3::ZERO;
@@ -873,6 +1164,14 @@ async fn main() {
                 }
                 // death + respawn
                 if player.hp <= 0.0 {
+                    if player.dead_t <= 0.0 {
+                        killfeed.push(KillFeed {
+                            from: player.last_hit_by.clone(),
+                            to: "You".to_string(),
+                            t: 0.0,
+                        });
+                        player_deaths += 1;
+                    }
                     player.dead_t += dt;
                     if player.dead_t > 1.2 {
                         player.pos = sc.spawn;
@@ -883,6 +1182,250 @@ async fn main() {
                     }
                 }
                 player.hurt_flash -= dt;
+
+                // ---------- bots ----------
+                if !paused {
+                    for b in bots.iter_mut() {
+                        if !b.alive {
+                            b.respawn -= dt;
+                            if b.respawn <= 0.0 {
+                                let ang: f32 = macroquad::rand::gen_range(0.0, 6.2831);
+                                let r: f32 = macroquad::rand::gen_range(18.0, 42.0);
+                                b.pos = Vec3::new(
+                                    player.pos.x + ang.cos() * r,
+                                    player.pos.y + 10.0,
+                                    player.pos.z + ang.sin() * r,
+                                );
+                                let ro = Vec3::new(b.pos.x, b.pos.y + 40.0, b.pos.z);
+                                let rd = Vec3::new(0.0, -1.0, 0.0);
+                                let mut best: Option<(f32, Vec3)> = None;
+                                for c in sc.colliders.iter() {
+                                    if c.trig {
+                                        continue;
+                                    }
+                                    if let Some((tt, n)) = c.ray(ro, rd) {
+                                        if n.y > 0.6 && best.map_or(true, |(bt, _)| tt < bt) {
+                                            best = Some((tt, n));
+                                        }
+                                    }
+                                }
+                                if let Some((tt, _)) = best {
+                                    b.pos.y = ro.y - tt;
+                                }
+                                b.hp = 100.0;
+                                b.alive = true;
+                                b.vel = Vec3::ZERO;
+                            }
+                            continue;
+                        }
+                        // think
+                        b.think -= dt;
+                        let d_to_p = (player.pos - b.pos).length();
+                        if b.think <= 0.0 {
+                            b.think = macroquad::rand::gen_range(3.0, 8.0);
+                            b.target = Vec3::new(
+                                macroquad::rand::gen_range(-40.0, 60.0),
+                                b.pos.y,
+                                macroquad::rand::gen_range(-90.0, 70.0),
+                            );
+                        }
+                        let aggro = d_to_p < 32.0;
+                        if aggro {
+                            b.target = player.pos;
+                        }
+                        let dir = Vec3::new(b.target.x - b.pos.x, 0.0, b.target.z - b.pos.z);
+                        if dir.length_squared() > 1.0 {
+                            let d2 = dir.normalize_or_zero() * 4.2;
+                            b.vel.x = d2.x;
+                            b.vel.z = d2.z;
+                            let look = if aggro { player.pos - b.pos } else { dir };
+                            b.yaw = look.x.atan2(-look.z);
+                        } else {
+                            b.vel.x = 0.0;
+                            b.vel.z = 0.0;
+                        }
+                        b.vel.y -= GRAV * dt;
+                        b.pos += b.vel * dt;
+                        let hh = rg.ymax - rg.ymin;
+                        let bsph = [
+                            b.pos + Vec3::Y * 0.29,
+                            b.pos + Vec3::Y * (hh * 0.55).min(1.1),
+                        ];
+                        let mut ground = false;
+                        for _ in 0..2 {
+                            let mut moved = false;
+                            for s in bsph.iter() {
+                                for c in sc.colliders.iter() {
+                                    if c.trig {
+                                        continue;
+                                    }
+                                    if let Some((corr, g)) = c.push_sphere(*s, 0.32) {
+                                        b.pos += corr;
+                                        if g {
+                                            ground = true;
+                                        }
+                                        moved = true;
+                                    }
+                                }
+                            }
+                            if !moved {
+                                break;
+                            }
+                        }
+                        if ground && b.vel.y < 0.0 {
+                            b.vel.y = 0.0;
+                        }
+                        // fire
+                        b.fire_t -= dt;
+                        if aggro && b.fire_t <= 0.0 && player.dead_t <= 0.0 {
+                            b.fire_t = macroquad::rand::gen_range(0.7, 1.6);
+                            let from = b.pos + Vec3::Y * 1.1;
+                            let to = player.pos + Vec3::Y * eye_h;
+                            let dirv = to - from;
+                            let dist = dirv.length();
+                            let dirn = dirv / dist;
+                            let blocked = sc.colliders.iter().any(|c| {
+                                !c.trig
+                                    && c.ray(from, dirn).map_or(false, |(tt, _)| tt < dist - 0.4)
+                            });
+                            if !blocked {
+                                let hit = macroquad::rand::gen_range(0.0, 1.0)
+                                    < (0.45 - dist * 0.008).max(0.08);
+                                let aim = if hit {
+                                    to
+                                } else {
+                                    to + Vec3::new(
+                                        macroquad::rand::gen_range(-2.0, 2.0),
+                                        macroquad::rand::gen_range(-1.5, 1.5),
+                                        macroquad::rand::gen_range(-2.0, 2.0),
+                                    )
+                                };
+                                effects.push(Effect {
+                                    pos: from,
+                                    to: aim,
+                                    normal: Vec3::Y,
+                                    kind: 1,
+                                    t: 0.0,
+                                    life: 0.07,
+                                });
+                                if hit {
+                                    player.hp -= macroquad::rand::gen_range(3.0, 9.0);
+                                    player.hurt_flash = 0.8;
+                                    player.last_hit_by = b.name.clone();
+                                    if let Some(s) = &snd {
+                                        if let Some(h) = &s.hit {
+                                            play_sound(
+                                                h,
+                                                PlaySoundParams {
+                                                    looped: false,
+                                                    volume: 0.7,
+                                                },
+                                            );
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // ---------- projectiles ----------
+                if !paused {
+                    for p in projectiles.iter_mut() {
+                        p.vel.y -= 18.0 * dt;
+                        p.pos += p.vel * dt;
+                        p.fuse -= dt;
+                        for c in sc.colliders.iter() {
+                            if c.trig {
+                                continue;
+                            }
+                            if let Some((corr, _)) = c.push_sphere(p.pos, 0.12) {
+                                p.pos += corr;
+                                let n = corr.normalize_or_zero();
+                                p.vel = (p.vel - n * 2.0 * p.vel.dot(n)) * 0.45;
+                            }
+                        }
+                    }
+                    let mut done = Vec::new();
+                    for (i, p) in projectiles.iter().enumerate() {
+                        if p.fuse <= 0.0 {
+                            done.push(i);
+                        }
+                    }
+                    for i in done.into_iter().rev() {
+                        let p = projectiles.remove(i);
+                        explosion(
+                            p.pos,
+                            7.0,
+                            85.0,
+                            "You",
+                            &mut effects,
+                            &mut bots,
+                            &mut player,
+                            snd.as_ref(),
+                            &mut killfeed,
+                            &mut player_kills,
+                        );
+                    }
+                }
+
+                // ---------- pickups ----------
+                if !paused {
+                    for p in pickups.iter_mut() {
+                        if !p.active {
+                            p.respawn -= dt;
+                            if p.respawn <= 0.0 {
+                                p.active = true;
+                            }
+                            continue;
+                        }
+                        let d = (player.pos + Vec3::Y * 0.9 - p.pos).length();
+                        if d < 1.6 {
+                            if p.kind == 0 {
+                                if player.hp < 100.0 && player.dead_t <= 0.0 {
+                                    player.hp = (player.hp + 30.0).min(100.0);
+                                    p.active = false;
+                                    p.respawn = 30.0;
+                                    if let Some(s) = &snd {
+                                        if let Some(pk) = &s.pickup {
+                                            play_sound(
+                                                pk,
+                                                PlaySoundParams {
+                                                    looped: false,
+                                                    volume: 0.8,
+                                                },
+                                            );
+                                        }
+                                    }
+                                }
+                            } else {
+                                for (i, w) in weapons.iter().enumerate() {
+                                    ammos[i] = (ammos[i]
+                                        + (w.stats.max_ammo as f32 * 0.4) as i32)
+                                        .min(w.stats.max_ammo);
+                                }
+                                grenade_count = (grenade_count + 1).min(3);
+                                p.active = false;
+                                p.respawn = 30.0;
+                                if let Some(s) = &snd {
+                                    if let Some(pk) = &s.pickup {
+                                        play_sound(
+                                            pk,
+                                            PlaySoundParams {
+                                                looped: false,
+                                                volume: 0.8,
+                                            },
+                                        );
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                for kf in killfeed.iter_mut() {
+                    kf.t += dt;
+                }
+                killfeed.retain(|k| k.t < 5.0);
 
                 // camera
                 eye_h = (rg.ymax - rg.ymin) * 0.85;
@@ -946,7 +1489,98 @@ async fn main() {
                                 }
                             }
                         }
-                        if let Some((t, n, hit)) = best {
+                        let mut best_bot: Option<(f32, usize)> = None;
+                        for (i, b) in bots.iter().enumerate() {
+                            if !b.alive {
+                                continue;
+                            }
+                            for (off, r) in [(0.35f32, 0.36f32), ((h * 0.55).min(1.1), 0.42f32)] {
+                                let c = b.pos + Vec3::Y * off;
+                                if let Some(t) = ray_sphere(cam.pos, dir, c, r) {
+                                    if t < range
+                                        && best_bot.map_or(true, |(bt, _)| t < bt)
+                                        && best.map_or(true, |(bt, _, _)| t < bt)
+                                    {
+                                        best_bot = Some((t, i));
+                                    }
+                                }
+                            }
+                        }
+                        if w.id == "grenadegun" {
+                            projectiles.push(Projectile {
+                                pos: cam.pos + dir * 0.6,
+                                vel: dir * 14.0 + Vec3::Y * 3.0,
+                                fuse: 3.0,
+                            });
+                        } else if let Some((t, i)) = best_bot {
+                            let hit = cam.pos + dir * t;
+                            let b = &mut bots[i];
+                            b.hp -= w.stats.damage;
+                            effects.push(Effect {
+                                pos: hit,
+                                normal: Vec3::Y,
+                                kind: 2,
+                                to: Vec3::ZERO,
+                                t: 0.0,
+                                life: 1.2,
+                            });
+                            effects.push(Effect {
+                                pos: muzz,
+                                to: hit,
+                                normal: Vec3::Y,
+                                kind: 1,
+                                t: 0.0,
+                                life: 0.06,
+                            });
+                            hitmark = 0.15;
+                            if let Some(s) = &snd {
+                                if let Some(hs) = &s.hit {
+                                    play_sound(
+                                        hs,
+                                        PlaySoundParams {
+                                            looped: false,
+                                            volume: 0.7,
+                                        },
+                                    );
+                                }
+                            }
+                            if b.hp <= 0.0 {
+                                b.alive = false;
+                                b.deaths += 1;
+                                b.respawn = 4.0;
+                                player_kills += 1;
+                                killfeed.push(KillFeed {
+                                    from: "You".to_string(),
+                                    to: b.name.clone(),
+                                    t: 0.0,
+                                });
+                                if let Some(s) = &snd {
+                                    if let Some(sc) = &s.scream {
+                                        play_sound(
+                                            sc,
+                                            PlaySoundParams {
+                                                looped: false,
+                                                volume: 0.8,
+                                            },
+                                        );
+                                    }
+                                }
+                            }
+                        } else if let Some((t, n, hit)) = best {
+                            if w.id == "rocketlauncher" || w.id == "grenadegun" {
+                                explosion(
+                                    hit,
+                                    6.0,
+                                    100.0,
+                                    "You",
+                                    &mut effects,
+                                    &mut bots,
+                                    &mut player,
+                                    snd.as_ref(),
+                                    &mut killfeed,
+                                    &mut player_kills,
+                                );
+                            }
                             effects.push(Effect {
                                 pos: hit + n * 0.02,
                                 normal: n,
@@ -1000,6 +1634,40 @@ async fn main() {
                     fogend: [sc.fog_end],
                 };
                 draw_world(ctx, &gfx, &u, &statics, &sc.mats[..], gfx.white, &textures);
+                // bots (always visible)
+                for b in bots.iter() {
+                    if !b.alive {
+                        continue;
+                    }
+                    let base =
+                        Mat4::from_translation(b.pos) * Mat4::from_rotation_y(b.yaw);
+                    draw_chicken(
+                        ctx, &gfx, &mut u, base, rg, &rig_gpu, &weapons, b.widx, &weap_gpu,
+                        gfx.white, &textures, true,
+                    );
+                }
+                // pickups + projectiles (extra meshes, world-baked -> recentered)
+                for p in pickups.iter() {
+                    if !p.active {
+                        continue;
+                    }
+                    let key = if p.kind == 0 { "heart" } else { "ammo" };
+                    if let Some((vb, ib, n, c)) = extra_gpu.get(key) {
+                        u.model = Mat4::from_translation(
+                            p.pos + Vec3::Y * 0.15 * (time * 2.5).sin(),
+                        ) * Mat4::from_rotation_y(time * 2.0)
+                            * Mat4::from_translation(-*c);
+                        Gfx::draw(ctx, gfx.pipe_opaque, gfx.white, *vb, *ib, *n, &u);
+                    }
+                }
+                for p in projectiles.iter() {
+                    if let Some((vb, ib, n, c)) = extra_gpu.get("egg") {
+                        u.model = Mat4::from_translation(p.pos)
+                            * Mat4::from_rotation_y(time * 6.0)
+                            * Mat4::from_translation(-*c);
+                        Gfx::draw(ctx, gfx.pipe_opaque, gfx.white, *vb, *ib, *n, &u);
+                    }
+                }
                 if player.third {
                     let base = Mat4::from_translation(player.pos) * Mat4::from_rotation_y(cam.yaw);
                     draw_chicken(
@@ -1054,6 +1722,16 @@ async fn main() {
                                     t1 * s,
                                     t2 * s,
                                     Vec4::new(0.12, 0.1, 0.08, 0.85 * a),
+                                    &mut quads,
+                                );
+                            }
+                            3 => {
+                                let s = 1.2 + 5.5 * (e.t / e.life);
+                                quad_verts(
+                                    e.pos,
+                                    cam_r * s,
+                                    cam_u * s,
+                                    Vec4::new(1.0, 0.55, 0.15, 0.8 * a),
                                     &mut quads,
                                 );
                             }
@@ -1248,6 +1926,63 @@ async fn main() {
                         cur_w = idx;
                         reloading = 0.0;
                     });
+                }
+
+                // killfeed (top right)
+                for (i, kf) in killfeed.iter().enumerate() {
+                    let a = (1.0 - kf.t / 5.0).max(0.0).min(0.95);
+                    let cc = if kf.from == "You" {
+                        Color::new(1.0, 0.85, 0.4, a)
+                    } else {
+                        Color::new(1.0, 0.5, 0.45, a)
+                    };
+                    draw_text(
+                        &format!("{}  x  {}", kf.from, kf.to),
+                        sw - 330.0,
+                        40.0 + 26.0 * i as f32,
+                        26.0,
+                        cc,
+                    );
+                }
+                // score (top left)
+                draw_text(
+                    &format!("Frags {}   Deaths {}", player_kills, player_deaths),
+                    20.0,
+                    34.0,
+                    30.0,
+                    Color::new(1.0, 0.95, 0.85, 0.9),
+                );
+                // grenades count
+                draw_text(
+                    &format!("G x{}", grenade_count),
+                    20.0,
+                    sh - 120.0,
+                    30.0,
+                    Color::new(1.0, 0.9, 0.6, 0.9),
+                );
+
+                // pause panel
+                if paused {
+                    draw_rectangle(0.0, 0.0, sw, sh, Color::new(0.0, 0.0, 0.02, 0.65));
+                    let mx = sw / 2.0;
+                    draw_text("PAUSED", mx - 100.0, sh / 2.0 - 160.0, 64.0, YELLOW);
+                    if button(mx - 170.0, sh / 2.0 - 100.0, 340.0, 60.0, "RESUME") {
+                        paused = false;
+                        grabbed = true;
+                        set_cursor_grab(true);
+                        show_mouse(false);
+                    }
+                    if button(mx - 170.0, sh / 2.0 - 20.0, 340.0, 60.0, "WEAPONS") {
+                        paused = false;
+                        wmenu_open = true;
+                    }
+                    if button(mx - 170.0, sh / 2.0 + 60.0, 340.0, 60.0, "MAIN MENU") {
+                        paused = false;
+                        grabbed = false;
+                        set_cursor_grab(false);
+                        show_mouse(true);
+                        mode = Mode::Menu(MenuTab::Main);
+                    }
                 }
 
                 // debug overlay

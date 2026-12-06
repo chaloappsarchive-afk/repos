@@ -27,7 +27,7 @@ pub struct Material {
 
 pub struct SceneData {
     pub mats: Vec<Material>,
-    pub geo: Vec<(Vec<Vtx>, Vec<u32>)>, // per material merged
+    pub geo: Vec<(Vec<Vtx>, Vec<u16>)>, // per material merged
     pub colliders: Vec<Collider>,
     pub fog_color: Vec3,
     pub fog_end: f32,
@@ -110,7 +110,7 @@ fn load_cgm_bytes(data: &[u8], what: &str) -> Cgm {
     }
 }
 
-fn cgm_verts(c: &Cgm, tint: [f32; 4]) -> (Vec<Vtx>, Vec<u32>) {
+fn cgm_verts(c: &Cgm, tint: [f32; 4]) -> (Vec<Vtx>, Vec<u16>) {
     crate::gfx::cgm_to_verts(c, tint)
 }
 
@@ -136,7 +136,7 @@ pub async fn load_scene() -> Result<SceneData, String> {
         .unwrap_or(300.0) as f32;
     let ambient = Vec3::from(f3(doc.get("fog").and_then(|f| f.get("ambient"))));
 
-    let mut geo: Vec<(Vec<Vtx>, Vec<u32>)> = mats.iter().map(|_| (Vec::new(), Vec::new())).collect();
+    let mut geo: Vec<(Vec<Vtx>, Vec<u16>)> = mats.iter().map(|_| (Vec::new(), Vec::new())).collect();
     let mut colliders = Vec::new();
 
     if let Some(cols) = doc.get("colliders").and_then(|c| c.as_arr()) {
@@ -158,7 +158,7 @@ pub async fn load_scene() -> Result<SceneData, String> {
             let c = load_cgm_bytes(&data, mesh);
             let tint = mats[mat].color;
             let (verts, mut idx) = cgm_verts(&c, tint);
-            let off = geo[mat].0.len() as u32;
+            let off = geo[mat].0.len() as u16;
             for i in idx.iter_mut() {
                 *i += off;
             }
@@ -184,7 +184,7 @@ pub async fn load_scene() -> Result<SceneData, String> {
 
 pub struct Part {
     pub verts: Vec<Vtx>,
-    pub idx: Vec<u32>,
+    pub idx: Vec<u16>,
     /// model matrix for world-baked verts (rig parts only)
     pub rel: Option<Mat4>,
     pub tex: String,
@@ -414,4 +414,53 @@ fn f4m(v: Option<&Json>) -> Mat4 {
 
 pub fn is_melee(id: &str) -> bool {
     matches!(id, "knife" | "knife2" | "axe")
+}
+
+// ---------- extras: projectile/pickup meshes + bot names ----------
+
+pub struct Extras {
+    pub egg_grenade: (Vec<Vtx>, Vec<u16>),
+    pub heart: (Vec<Vtx>, Vec<u16>),
+    pub ammo: (Vec<Vtx>, Vec<u16>),
+    pub names: Vec<String>,
+}
+
+fn load_sync_mesh(data: &[u8], tint: [f32; 4]) -> (Vec<Vtx>, Vec<u16>) {
+    match Cgm::decode(data) {
+        Ok(c) => crate::gfx::cgm_to_verts(&c, tint),
+        Err(e) => panic!("cgm extras: {}", e),
+    }
+}
+
+pub async fn load_extras() -> Result<Extras, String> {
+    let egg = load_sync_mesh(&fread("assets/models/parts/egg_grenade.cgm").await?, [1.0, 1.0, 1.0, 1.0]);
+    let heart = load_sync_mesh(&fread("assets/models/parts/heart_bonus.cgm").await?, [0.95, 0.15, 0.15, 1.0]);
+    let ammo = load_sync_mesh(&fread("assets/models/parts/egg_bullet.cgm").await?, [1.0, 0.9, 0.35, 1.0]);
+    // bot names from the map's own name list
+    let mut names = Vec::new();
+    if let Ok(raw) = fread("assets/scene/SmallTown_names.json").await {
+        if let Ok(txt) = String::from_utf8(raw) {
+            if let Ok(doc) = crate::json::Json::parse(&txt) {
+                if let Some(arr) = doc.as_arr() {
+                    for it in arr {
+                        if let Some(s) = it.as_str() {
+                            let s = s.trim();
+                            let letters = s.chars().filter(|c| c.is_alphabetic()).count();
+                            if s.len() >= 4 && letters >= 4 && s.chars().all(|c| c.is_ascii_alphanumeric() || c == ' ' || c == '_') {
+                                if !names.iter().any(|n: &String| n.eq_ignore_ascii_case(s)) {
+                                    names.push(s.to_string());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(Extras {
+        egg_grenade: egg,
+        heart,
+        ammo,
+        names,
+    })
 }

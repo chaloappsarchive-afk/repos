@@ -81,7 +81,7 @@ pub struct Gfx {
     pub white: TextureId,
     dyn_vb: BufferId,
     dyn_ib: BufferId,
-    dyn_idx_pattern: Vec<u32>,
+    dyn_idx_pattern: Vec<u16>,
 }
 
 fn meta() -> ShaderMeta {
@@ -176,7 +176,7 @@ impl Gfx {
 
         let mut dyn_idx_pattern = Vec::with_capacity(MAX_QUADS * 6);
         for q in 0..MAX_QUADS {
-            let b = (q * 4) as u32;
+            let b = (q * 4) as u16;
             dyn_idx_pattern.extend_from_slice(&[b, b + 1, b + 2, b, b + 2, b + 3]);
         }
 
@@ -219,7 +219,7 @@ impl Gfx {
     }
 
     /// upload static mesh, returns (vbuf, ibuf)
-    pub fn mesh_buffers(ctx: &mut dyn RenderingBackend, verts: &[Vtx], idx: &[u32]) -> (BufferId, BufferId) {
+    pub fn mesh_buffers(ctx: &mut dyn RenderingBackend, verts: &[Vtx], idx: &[u16]) -> (BufferId, BufferId) {
         let vb = ctx.new_buffer(
             BufferType::VertexBuffer,
             BufferUsage::Immutable,
@@ -268,7 +268,7 @@ impl Gfx {
     }
 }
 
-pub fn cgm_to_verts(c: &crate::cgm::Cgm, tint: [f32; 4]) -> (Vec<Vtx>, Vec<u32>) {
+pub fn cgm_to_verts(c: &crate::cgm::Cgm, tint: [f32; 4]) -> (Vec<Vtx>, Vec<u16>) {
     let mut out = Vec::with_capacity(c.verts.len());
     for (v, rgba) in c.verts.iter().zip(c.rgba.iter()) {
         out.push(Vtx {
@@ -283,7 +283,16 @@ pub fn cgm_to_verts(c: &crate::cgm::Cgm, tint: [f32; 4]) -> (Vec<Vtx>, Vec<u32>)
             ],
         });
     }
-    (out, c.indices.clone())
+    // u16 indices (all merged material groups stay under 65536 verts)
+    let idx16: Vec<u16> = c
+        .indices
+        .iter()
+        .map(|&i| {
+            assert!((i as usize) < out.len() && (i as usize) < 65536, "index overflow");
+            i as u16
+        })
+        .collect();
+    (out, idx16)
 }
 
 pub struct Camera {
